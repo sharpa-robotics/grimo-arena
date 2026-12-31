@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GrimoArena: Robot-Use Agents or Imitation Learning? A Benchmark Suite for Mobile Dexterous Manipulation</title>
+  <meta name="description" content="GrimoArena: a simulation environment and 24-task benchmark for dexterous household manipulation with the Sharpa Droid D01.">
+  <meta property="og:title" content="GrimoArena: Robot-Use Agents or Imitation Learning? A Benchmark Suite for Mobile Dexterous Manipulation">
+  <meta property="og:description" content="A simulation environment and 24-task benchmark for dexterous household manipulation.">
+  <meta property="og:image" content="assets/poster/hero/room.jpg">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261228home">
+
+  <link rel="preload" as="font" type="font/woff" href="assets/fonts/et-book-roman.woff" crossorigin>
+  <link rel="preload" as="font" type="font/woff" href="assets/fonts/et-book-bold.woff" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261231bold">
+  <link rel="stylesheet" href="assets/css/smooth.css?v=20261230tools">
+  <link rel="stylesheet" href="assets/css/scan.css?v=20261223links">
+  <link rel="stylesheet" href="assets/css/room.css?v=20261216type">
+  <link rel="stylesheet" href="assets/css/grimoire.css?v=20261220noleader">
+  <link rel="stylesheet" href="assets/css/tactile.css?v=20261231tactile">
+  <script>(function (d) {
+    d.classList.replace('no-js', 'js');
+    // Decide before first paint so returning from the leaderboard never flashes the poster.
+    let seen = false;
+    try { seen = sessionStorage.getItem('grimo.intro.seen') === '1'; } catch {}
+    // A reload plays the film again (it can be skipped); arriving back from the leaderboard does not.
+    try { if (performance.getEntriesByType('navigation')[0]?.type === 'reload') seen = false; } catch {}
+    if (!seen) {
+      d.dataset.openFilm = '1';
+      d.classList.add('intro-pending');
+      setTimeout(() => d.classList.remove('intro-pending'), 8000);
+    }
+    if (/[?&]draft\b/.test(location.search)) d.classList.add('show-todo');
+  })(document.documentElement);</script>
+  <script src="assets/js/main.js?v=20261231tactile" defer></script>
+  <script src="assets/js/tactile-film.js?v=20261220two" defer></script>
+  <script src="assets/js/studies.js?v=20261230assets" defer></script>
+  <script src="assets/data/task_instructions.js?v=20261214e" defer></script>
+  <script src="assets/js/grimoire.js?v=20261228home" defer></script>
+  <script src="assets/js/smooth.js?v=20261220loop" defer></script>
+  <script src="assets/js/scan.js?v=20261218scene" defer></script>
+  <script src="assets/js/room.js?v=20261215d" defer></script>
+</head>
+<body id="top">
+<!-- ───────────────────────────── Navigation ───────────────────────────── -->
+<nav class="topnav topnav--cover" aria-label="Primary">
+  <div class="topnav__inner">
+    <a class="topnav__brand" href="#project" aria-label="Sharpa · GrimoArena home">
+      <img src="assets/img/sharpa.svg" width="122" height="24" alt="Sharpa">
+    </a>
+    <button class="topnav__menu" type="button" aria-expanded="false" aria-label="Menu" aria-controls="nav-links"><span></span><span></span></button>
+    <ul class="topnav__links" id="nav-links">
+      <li><a href="#abstract">Overview</a></li>
+      <li><a href="#tasks">Tasks</a></li>
+      <li><a href="#robot">Robot</a></li>
+      <li><a href="#environment">Scene</a></li>
+      <li><a href="#tactile">Tactile</a></li>
+      <li><a href="tutorial.html">Tutorial</a></li>
+      <li><a href="leaderboard.html" data-section="#leaderboard">Leaderboard</a></li>
+    </ul>
+    <ul class="topnav__tools" aria-label="Resources">
+      <li><a href="#" data-soon title="Report, coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg><span>Report</span></a></li>
+      <li><a href="https://github.com/sharpa-robotics/GrimoArena" target="_blank" rel="noopener" title="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg><span>Code</span></a></li>
+      <li><a href="https://huggingface.co/datasets/Sharpa-Robotics/GrimoArena" target="_blank" rel="noopener" title="Dataset on Hugging Face"><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="3.8" rx="5.5" ry="2.2"/><path d="M2.5 3.8v8.4c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2V3.8M2.5 8c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2"/></svg><span>Data</span></a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── Cover ────────────────────────────────────────────────────────── -->
+<header id="project" class="hero">
+  <div class="hero__visuals" aria-hidden="true">
+    <div class="scene scene--room is-current" data-scene="Simulated home">
+      <video id="cover-room" muted loop playsinline preload="metadata" width="1920" height="1080"
+             poster="assets/poster/hero/room_start.jpg?v=20261228sofa" src="assets/video/hero/quicksilver.mp4?v=20261228sofa"></video>
+    </div>
+    <div class="scene scene--scale" data-scene="Parallel rooms">
+      <img src="assets/poster/intro/rooms_end.jpg?v=20261228sofa" width="1920" height="1080" alt="" fetchpriority="low">
+    </div>
+  </div>
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <h1 class="report-title"><span class="wordmark"><!-- grimo-icon --><svg class="wordmark__icon" viewBox="0 0 100 100" aria-hidden="true"><g class="gb-book"><path fill="#6A4128" d="M3 50q0-3 3-3h88q3 0 3 3v38q0 3-3 3H57q-4 0-7 4-3-4-7-4H6q-3 0-3-3Z"/><path fill="#FBF6EA" d="M8 45q26-5 42 5v40Q34 80 8 85Z"/><path fill="#E9DFCA" d="M92 45q-26-5-42 5v40q16-10 42-5Z"/></g><g class="gb-home"><path fill="#E8512D" d="M50 6 14 32l3.5 5 5.5-3.800V59q17 1 27 9Z"/><path fill="#B83517" d="M50 6 86 32l-3.5 5-5.5-3.800V59q-17 1-27 9Z"/><path fill="#FBF6EA" d="M50 43q-6.5 1-6.5 7.5v14q3.5 1.400 6.500 3.500ZM29 38.500l9-2.500v9.500l-9 1.500Z"/><path fill="#F0D9C4" d="M50 43q6.500 1 6.500 7.500v14Q53 65.900 50 68ZM71 38.500 62 36v9.500l9 1.500Z"/></g><g class="gb-star"><path fill="#E0AE4E" d="M87 1Q88.92 11.08 99 13Q88.92 14.92 87 25Q85.08 14.92 75 13Q85.08 11.08 87 1Z"/></g></svg><!-- /grimo-icon --><span class="wordmark__txt">GrimoArena</span></span></h1>
+      <p class="report-subtitle"><span class="report-subtitle__ask">Robot-Use Agents or Imitation Learning?</span> <span class="report-subtitle__what">A Benchmark Suite for Mobile Dexterous Manipulation</span></p>
+      <div class="hero__buttons">
+        <a class="btn btn--explore" href="#tasks">Explore tasks
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+        </a>
+        <button class="film-launch" type="button" aria-haspopup="dialog" aria-controls="intro">
+          <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.25a.65.65 0 0 1 1-.55l9 5.75a.65.65 0 0 1 0 1.1l-9 5.75a.65.65 0 0 1-1-.55Z"/></svg></span>
+          Watch film
+        </button>
+      </div>
+    </div>
+    <div class="hero__foot">
+      <a href="#abstract" class="scroll-cue">
+        <svg viewBox="0 0 18 26" aria-hidden="true"><path d="M9 2v21m-6-6 6 6 6-6"/></svg>
+        Scroll to explore
+      </a>
+      <div class="scenes" role="group" aria-label="Project scenes">
+        <button class="scenes__toggle" type="button" aria-label="Play room video" aria-controls="cover-room">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12L14 8z"/></svg>
+        </button>
+        <span class="scenes__caption" aria-live="polite" aria-atomic="true"><span class="sr-only">Simulated home</span><span class="scenes__index">01</span></span>
+        <span class="scenes__line"></span><span class="scenes__total">02</span>
+        <button class="circle" type="button" aria-label="Previous scene" data-scene-step="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        </button>
+        <button class="circle" type="button" aria-label="Next scene" data-scene-step="1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ── Short film with the cover's title and icon ──────────────────── -->
+<dialog class="intro" id="intro" aria-label="GrimoArena project film" autofocus>
+  <video class="intro__video" id="intro-video" muted playsinline preload="none"
+         src="assets/video/hero/intro.mp4?v=20261228sofa"
+         poster="assets/poster/intro/intro_start.jpg?v=20261228sofa"
+         aria-label="D01 shelves a book. The camera pulls back to reveal a grid of parallel rooms.">
+  </video>
+  <div class="intro__scrim" aria-hidden="true"></div>
+  <div class="intro__end">
+    <div class="container">
+      <!-- The film shares the cover's wordmark and subtitle. -->
+      <h2 class="report-title intro__title"></h2>
+    </div>
+  </div>
+  <button class="intro__skip" type="button" hidden>Skip <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg></button>
+  <button class="circle intro__close" type="button" aria-label="Close film">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+  </button>
+  <button class="circle intro__toggle" type="button" aria-label="Pause film">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12m7-12v12"/></svg>
+  </button>
+  <div class="intro__progress" aria-hidden="true"><span></span></div>
+</dialog>
+
+<main>
+
+<!-- ── Overview ──────────────────────────────────────────────────────── -->
+<section class="section" id="abstract">
+  <div class="container">
+    <div class="overview">
+      <div class="reveal">
+        <h2>Overview</h2>
+        <p class="byline" data-todo="authors">Sharpa Robotics Team</p>
+        <p class="lead" data-todo="abstract">GrimoArena is a benchmark suite for mobile dexterous manipulation, built on NVIDIA Isaac Lab. It brings the Sharpa Droid D01 into everyday household scenes, with 24 tasks and an accompanying dataset. One interface supports <b data-kind="rua">Robot-Use Agents</b> and <b data-kind="il">Imitation Learning <span>(VLA/WAM)</span></b>.</p>
+        <a class="btn btn--primary overview-tutorial" href="tutorial.html">Get started with the tutorial <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+      </div>
+      <figure class="media reveal" id="film">
+        <div class="plate">
+          <video muted loop playsinline preload="metadata" data-sound
+                 poster="assets/poster/hero/promo.jpg?v=20261228v15" data-src="assets/video/hero/promo.mp4?v=20261230v27b"
+                 aria-label="GrimoArena film: tasks, robot, tactile sensing, interface, evaluation and results"></video>
+        </div>
+      </figure>
+    </div>
+
+    <nav class="stats reveal" aria-label="Benchmark overview">
+      <a class="stat" href="#tasks">
+        <span class="stat__ref">Tasks</span>
+        <span class="stat__num">24</span>
+        <span class="stat__label">Household tasks</span>
+        <span class="stat__note">Across five skill categories</span>
+      </a>
+      <a class="stat" href="tutorial.html#replay">
+        <span class="stat__ref">Dataset</span>
+        <span class="stat__num">2,400</span>
+        <span class="stat__label">Demonstrations</span>
+        <span class="stat__note">100 per task, by human operators</span>
+      </a>
+      <a class="stat" href="leaderboard.html">
+        <span class="stat__ref">Leaderboard</span>
+        <span class="stat__num">16</span>
+        <span class="stat__label">Ranked policies</span>
+        <span class="stat__note">Robot-use agents and imitation learning</span>
+      </a>
+    </nav>
+  </div>
+</section>
+
+<!-- ───────────────────────────── Tasks ───────────────────────────── -->
+<section class="section" id="tasks">
+  <div class="task-stage">
+    <div class="container">
+      <div class="task-intro">
+        <div class="task-intro__copy reveal">
+          <h2>Tasks</h2>
+          <p class="lead">Human operators demonstrated 24 household tasks across five categories in simulation.</p>
+          <dl class="spec">
+            <div style="--cat: var(--c-rearrange)"><dt>Rearrangement</dt><dd>5 tasks</dd></div>
+            <div style="--cat: var(--c-artic)"><dt>Articulation</dt><dd>3 tasks</dd></div>
+            <div style="--cat: var(--c-assembly)"><dt>Assembly</dt><dd>7 tasks</dd></div>
+            <div style="--cat: var(--c-tool)"><dt>Tool use</dt><dd>4 tasks</dd></div>
+            <div style="--cat: var(--c-wholebody)"><dt>Whole-body coordination</dt><dd>5 tasks</dd></div>
+          </dl>
+          <a class="library-link" href="#library">Browse all tasks <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+        </div>
+        <figure class="media reveal" id="reel">
+          <div class="plate">
+            <video muted loop playsinline preload="metadata"
+                   poster="assets/poster/hero/montage.jpg?v=20261216t01" data-src="assets/video/hero/montage.mp4?v=20261216t01"
+                   aria-label="All 24 benchmark tasks, back to back"></video>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="library reveal" id="library">
+      <h3 class="sub sub--tight">Task library</h3>
+      <div class="view-switch" role="group" aria-label="Task library view">
+        <button type="button" aria-pressed="true" data-view="grid" title="Grid view" aria-label="Grid view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg></button>
+        <button type="button" aria-pressed="false" data-view="list" title="List view" aria-label="List view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg></button>
+      </div>
+    </div>
+    <div class="filters reveal" role="group" aria-label="Filter tasks by category"></div>
+    <ol class="task-grid" id="task-grid" aria-live="polite"></ol>
+    <p class="library-note">Human operators controlled D01 in simulation. RTX replays open at real speed. Preview loops show the speed multiplier.</p>
+    <noscript><p class="note">Turn on JavaScript to browse the task videos, or open <code>assets/video/tasks/</code>.</p></noscript>
+  </div>
+</section>
+
+<!-- ── Robot ── -->
+<section class="section" id="robot">
+  <div class="container">
+    <div class="feature reveal">
+      <figure class="media">
+        <div class="plate">
+          <video data-src="assets/video/hero/droid_d01.mp4" poster="assets/poster/hero/droid_d01.jpg"
+                 muted loop playsinline preload="none" aria-label="Sharpa Droid D01 turntable"></video>
+        </div>
+      </figure>
+      <div class="feature__text">
+        <div class="robot-head">
+          <h2>Robot</h2>
+          <a class="robot-link" href="https://www.sharpa.com/pages/d01" target="_blank" rel="noopener">More about D01 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+        <p class="lead">Sharpa Droid D01 is a mobile dexterous robot: a wheeled base, a bending torso, two 7-DoF arms and two Wave hands with tactile fingertips.</p>
+        <dl class="spec">
+          <div><dt>Height</dt><dd>1109–1624 mm</dd></div>
+          <div><dt>Weight</dt><dd>~40 kg without chassis</dd></div>
+          <div><dt>DoF</dt><dd>66 with hands + 4 steerable wheels</dd></div>
+          <div><dt>Hands</dt><dd>Wave dexterous hands</dd></div>
+          <div><dt>Arms</dt><dd>7 DoF, 5 kg rated payload each</dd></div>
+          <div><dt>Tactile</dt><dd>All 10 fingertips</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────── Scene ─────────────────────────────── -->
+<section class="section" id="environment">
+  <div class="container">
+    <div class="sec-head reveal">
+      <h2>Scene</h2>
+      <p class="lead">
+        Explore the simulated scene and its 100+ model assets, then compare it with a 3D scan of the real home. In simulation, D01 can open the fridge, slide out a drawer and pick up everyday objects.
+      </p>
+    </div>
+    <div class="explorer reveal" id="room-scan">
+      <div class="explorer__copy">
+        <p>The simulated home is modelled on a real home, room for room. Watch the simulation, or switch to a 3D scan of the real room, captured with <a href="https://www.kosmoai.com/" target="_blank" rel="noopener">Hesai Kosmo</a>, and look around.</p>
+        <div class="explorer__tabs" role="group" aria-label="Sim or real scene">
+          <button type="button" aria-controls="twin-film" aria-pressed="true">
+            <img src="assets/poster/hero/scene_trailer.jpg" alt="" width="144" height="81" loading="lazy">
+            <span>Sim scene<small>Simulation</small></span>
+          </button>
+          <button type="button" aria-controls="lab-scan" aria-pressed="false">
+            <img src="assets/scan/cover.webp?v=20261216room2" alt="" width="144" height="81" loading="lazy">
+            <span>Real scene<small>3D Gaussian splatting</small></span>
+          </button>
+        </div>
+        <span class="explorer__type" hidden>Simulation</span>
+      </div>
+      <div class="explorer__media">
+      <div class="scan" id="lab-scan" hidden>
+        <div class="scan__stage">
+          <img src="assets/scan/cover.webp?v=20261216room2" width="1920" height="1080" alt="The furnished real home, looking across the dining table toward the kitchen and living area" loading="lazy" draggable="false">
+          <div class="scan__surface" tabindex="0" role="group" aria-label="Interactive home scan" aria-describedby="scan-help">
+            <canvas hidden aria-hidden="true"></canvas>
+          </div>
+          <button class="scan__move" type="button" aria-pressed="true" title="Return to the fixed camera" hidden>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16M7 5l3-3 3 3M7 15l3 3 3-3M5 7l-3 3 3 3m10-6 3 3-3 3"/></svg>
+            <span>Exit free move</span>
+          </button>
+          <div class="scan__bar">
+            <span id="scan-help">Drag to look around</span>
+            <div class="scan__tools" role="group" aria-label="View controls">
+              <button type="button" data-scan="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button>
+              <button type="button" data-scan="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></button>
+              <button type="button" data-scan="reset" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8a7 7 0 1 1 1 6M3 3v5h5"/></svg></button>
+              <button type="button" data-scan="full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button>
+            </div>
+          </div>
+          <div class="scan__status" role="status" hidden></div>
+        </div>
+        <div class="scan__views" role="group" aria-label="Camera positions"></div>
+      </div>
+      <figure class="media" id="twin-film">
+        <div class="plate">
+          <video data-src="assets/video/hero/scene_trailer.mp4" poster="assets/poster/hero/scene_trailer.jpg"
+                 muted loop playsinline preload="none" aria-label="Simulated room assembled from furniture, appliances and everyday objects"></video>
+        </div>
+      </figure>
+      </div>
+    </div>
+
+    <div id="assets" class="study reveal" aria-labelledby="study-heading" role="group">
+      <div class="study__copy">
+        <h3 class="sub sub--tight" id="study-heading">Interactive assets</h3>
+        <p id="study-hint">Drag right to open or left to close. Tap the model for the full motion.</p>
+        <div class="assets" role="group" aria-label="Choose an asset"></div>
+        <div class="study__browse">
+          <button class="study__all" type="button" aria-haspopup="dialog" aria-controls="asset-library" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx=".8"/><rect x="12" y="2" width="6" height="6" rx=".8"/><rect x="2" y="12" width="6" height="6" rx=".8"/><rect x="12" y="12" width="6" height="6" rx=".8"/></svg>
+            <span>Browse assets</span>
+          </button>
+          <button type="button" data-page="-1" aria-label="Previous assets" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>
+          </button>
+          <button type="button" data-page="1" aria-label="Next assets" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="study__viewer">
+        <button type="button" class="study__switch" aria-controls="room-map" aria-expanded="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m2 5.5 8-4 8 4V14l-8 4.5L2 14ZM2 5.5l8 4.25 8-4.25M10 9.75v8.75"/></svg>
+          <span>Room view</span>
+        </button>
+        <div id="room-map" hidden>
+          <div class="room-scene">
+            <img src="assets/poster/hero/room.jpg" alt="Furnished room with selectable objects" loading="lazy" width="1920" height="1080">
+          </div>
+          <p>Choose a point to inspect the asset.</p>
+        </div>
+        <div class="study__model">
+          <div class="study__stage">
+            <button type="button" class="study__scene" disabled aria-label="Open mini fridge" aria-describedby="study-hint">
+              <img draggable="false" loading="lazy" width="1920" height="1376" alt="">
+              <span class="study__pin" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="study__controls">
+            <span class="study__side" hidden></span>
+            <button type="button" class="study__toggle" disabled>Open</button>
+            <input type="range" class="study__range" min="0" max="44" value="0" aria-label="Mini fridge opening" disabled>
+            <output class="study__value" aria-live="off">0°</output>
+          </div>
+        </div>
+        <p class="study__error" hidden>Could not load the model. <button type="button">Retry</button></p>
+      </div>
+      <dialog id="asset-library" aria-labelledby="asset-library-title">
+        <div class="catalog">
+          <div class="catalog__head">
+            <h3 id="asset-library-title">Asset library</h3>
+            <button class="catalog__close" type="button" aria-label="Close asset library" autofocus>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4"/></svg>
+            </button>
+          </div>
+          <div class="catalog__tools">
+            <div class="catalog__filters" role="group" aria-label="Filter by collection"></div>
+            <label class="catalog__search">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4.2 4.2"/></svg>
+              <input type="search" aria-label="Search assets" placeholder="Search assets" autocomplete="off">
+            </label>
+          </div>
+          <div class="catalog__grid" role="group" aria-label="Choose an asset"></div>
+          <p class="catalog__empty" hidden>No assets found. <button type="button">Clear filters</button></p>
+        </div>
+      </dialog>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────── Tactile ───────────────────────────── -->
+<section class="section" id="tactile">
+  <div class="container">
+    <div class="tactile-layout">
+      <div class="tactile-copy reveal">
+        <h2>Tactile sensing</h2>
+        <p class="lead" id="tactile-guide">Select a fingertip to highlight its force curve. Drag across the plot to inspect a frame.</p>
+      </div>
+      <div class="tactile-example reveal" id="tactile-panel">
+        <figure class="media" id="tactile-clips">
+          <div class="t14-stage">
+            <div class="plate">
+              <video id="tactile-video" data-src="assets/video/hero/tactile_t14.mp4?v=20261220two" poster="assets/poster/hero/tactile_t14.jpg?v=20261220two"
+                     muted loop playsinline preload="none" aria-label="D01 turns a light bulb with its right hand. Arrows show fingertip forces."></video>
+            </div>
+            <div class="t14-readings" hidden>
+              <div class="signal-head">
+                <strong>Fingertip deformation</strong>
+                <span class="t14-key">Low <i></i> High</span>
+              </div>
+              <div class="t14-fingers" role="group" aria-label="Isolate a fingertip. Select it again to show all five."></div>
+              <div class="signal-head t14-force-head">
+                <strong>Contact force <span>(N)</span></strong>
+                <button type="button" class="t14-reset" hidden>Show all</button>
+                <span class="t14-time" aria-hidden="true"></span>
+              </div>
+              <div class="t14-plot">
+                <div class="t14-grid" aria-hidden="true"></div>
+                <svg class="t14-curves" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <div class="t14-playhead" aria-hidden="true"></div>
+                <input type="range" min="0" step="1" value="0" aria-label="Inspect a frame on the force plot">
+              </div>
+            </div>
+          </div>
+          <figcaption id="tactile-cap">
+            <p><strong>Installing a light bulb.</strong> The right thumb and index finger show the largest force peaks as D01 turns the bulb.</p>
+            <details class="signal-notes">
+              <summary>Reading the figure</summary>
+              <p>Brighter regions show greater indentation. Each line matches a fingertip and its force arrow in the video. Faded arrows indicate contact behind the bulb.</p>
+              <p>The maps and force labels come from the same simulation video at 30 frames per second. Lines connect the displayed readings, rounded to 0.1 N. Time starts at the beginning of this clip. Full screen shows the original recording with its simulation clock and six-second force history.</p>
+            </details>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────── Leaderboard (preview) ─────────────────────────────
+     Top five entries by mean success across A/B/C/D, from assets/data/leaderboard.json and leaderboard_d.json. The full leaderboard
+     (boards, filters, per-task results, protocol) is its own page: leaderboard.html. -->
+<section class="section" id="leaderboard">
+  <div class="container">
+    <div class="sec-head reveal">
+      <h2>Leaderboard</h2>
+      <p class="lead">
+        We rank policies by average success rate across the positions, lighting, scene and hard tests. Average stage score breaks ties.
+      </p>
+    </div>
+    <figure class="bench reveal" id="bench" hidden>
+      <figcaption class="bench__head"><span>Success rate over 24 tasks (%)</span><span class="bench__legend"></span></figcaption>
+      <div class="bench__plot"></div>
+      <p class="bench__note"><b>A</b>&nbsp;new initial states. <b>B</b>&nbsp;new light level and color. <b>C</b>&nbsp;new background, floor and table color. <b>D</b>&nbsp;a stress test whose settings are kept private.</p>
+    </figure>
+    <div class="lb-preview reveal">
+      <div class="table-wrap lb-wrap" hidden><table class="lb lb--mini" id="lb-preview" aria-label="Leaderboard: top entries"></table></div>
+      <div class="lb-preview__foot">
+        <p class="lb-hint">Top five policies with results for A, B, C and D.</p>
+        <a class="btn btn--primary" href="leaderboard.html">Full leaderboard <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────── BibTeX ───────────────────────────── -->
+<section class="section" id="cite">
+  <div class="container">
+    <div class="cite-copy reveal">
+      <h2>BibTeX</h2>
+      <p class="lead">If you use GrimoArena in your research, please cite the technical report.</p>
+    </div>
+    <div class="bib reveal">
+      <div class="bib__bar">
+        <span>grimo-arena.bib</span>
+        <button class="bib__copy" type="button" id="copy-bib" aria-live="polite">Copy</button>
+      </div>
+      <pre id="bibtex" data-todo="bibtex"><code><b>@techreport</b>{sharpa2026grimoarena,
+  <span>title</span> = {GrimoArena: Robot-Use Agents
+           or Imitation Learning?
+           A Benchmark Suite for Mobile
+           Dexterous Manipulation},
+  <span>author</span> = {{Sharpa Robotics}},
+  <span>institution</span> = {Sharpa Robotics},
+  <span>year</span> = {2026}
+}</code></pre>
+    </div>
+    <div class="resources reveal" aria-label="Resources">
+      <a class="btn" href="#" data-soon>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg>Report</a>
+      <a class="btn" href="https://github.com/sharpa-robotics/GrimoArena" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg>Code</a>
+      <a class="btn" href="https://huggingface.co/datasets/Sharpa-Robotics/GrimoArena-assets" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 4.8v6.4L8 14.5 2 11.2V4.8z"/><path d="M2 4.8 8 8l6-3.2M8 8v6.5"/></svg>Assets</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ───────────────────────────── Footer ───────────────────────────── -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <a class="footer__logo" href="https://www.sharpa.com/" target="_blank" rel="noopener">
+      <img src="assets/img/sharpa.svg" alt="Sharpa" width="122" height="24"></a>
+    <p class="footer__note">© 2026 Sharpa Robotics</p>
+    <a class="footer__top" href="#top">Back to top <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+</footer>
+
+<!-- ───────────────────────────── Lightbox ───────────────────────────── -->
+<dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
+  <div class="lightbox__frame">
+    <header class="lightbox__head">
+      <p class="lightbox__id" id="lb-id">T01</p>
+      <h3 class="lightbox__title" id="lb-title">Task</h3>
+      <p class="lightbox__cat" id="lb-cat"></p>
+      <button class="lightbox__close" type="button" aria-label="Close" data-close>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+    </header>
+    <div class="lightbox__media">
+      <video id="lb-video" controls playsinline preload="metadata"></video>
+      <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous task" data-step="-1">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next task" data-step="1">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+    </div>
+    <p class="lightbox__foot">Full-length demonstration at real speed · <span id="lb-dur"></span> · evaluation time limit <span id="lb-limit"></span> · ← → to switch tasks, Esc to close</p>
+    <section class="lb-details" id="lb-details" aria-live="polite"></section>
+  </div>
+</dialog>
+
+</body>
+</html>

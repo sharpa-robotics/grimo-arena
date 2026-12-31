@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 90" fill="none" stroke="#88929a" stroke-linejoin="round" stroke-width=".9">
+  <defs>
+    <g id="cell">
+      <path d="m0 0 14 8L0 16l-14-8Z" fill="#fff"/>
+      <path d="M-14 8v9L0 25l14-8V8M0 16v9" fill="#f5f6f7"/>
+      <path d="m-14 8 14 8L14 8" />
+    </g>
+  </defs>
+  <use href="#cell" x="55" y="4" stroke="#ff4e26" stroke-width="1.3"/>
+  <use href="#cell" x="37" y="14.5"/><use href="#cell" x="73" y="14.5"/>
+  <use href="#cell" x="19" y="25"/><use href="#cell" x="55" y="25"/><use href="#cell" x="91" y="25"/>
+  <use href="#cell" x="37" y="35.5"/><use href="#cell" x="73" y="35.5"/><use href="#cell" x="55" y="46"/>
+  <path d="m5 51 50 29 50-29M55 75v10" stroke-dasharray="2 3"/>
+</svg>

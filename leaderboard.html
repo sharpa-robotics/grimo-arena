@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaderboard · GrimoArena</title>
+  <meta name="description" content="GrimoArena leaderboard: policies evaluated on 24 simulated household manipulation tasks under four conditions.">
+  <meta property="og:title" content="GrimoArena Leaderboard">
+  <meta property="og:description" content="Success rates and stage scores for 24 household tasks in GrimoArena.">
+  <meta property="og:image" content="assets/img/ice-canyon.webp">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261228home">
+
+  <link rel="preload" as="font" type="font/woff" href="assets/fonts/et-book-roman.woff" crossorigin>
+  <link rel="preload" as="font" type="font/woff" href="assets/fonts/et-book-bold.woff" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261230nav">
+  <link rel="stylesheet" href="assets/css/smooth.css?v=20261230tools">
+  <link rel="stylesheet" href="assets/css/ascent.css?v=20261227name">
+  <script>(function (d) {
+    d.classList.replace('no-js', 'js');
+    if (/[?&]draft\b/.test(location.search)) d.classList.add('show-todo');
+  })(document.documentElement);</script>
+  <script src="assets/js/ascent.js?v=20261223rua" defer></script>
+  <script src="assets/js/main.js?v=20261230gd" defer></script>
+  <script src="assets/js/smooth.js?v=20261218fit" defer></script>
+</head>
+<body id="top">
+
+<!-- ───────────────────────────── Navigation ───────────────────────────── -->
+<nav class="topnav" aria-label="Primary">
+  <div class="topnav__inner">
+    <a class="topnav__brand" href="index.html" aria-label="Sharpa · GrimoArena home">
+      <img src="assets/img/sharpa.svg" width="122" height="24" alt="Sharpa">
+    </a>
+    <button class="topnav__menu" type="button" aria-expanded="false" aria-label="Menu" aria-controls="nav-links"><span></span><span></span></button>
+    <ul class="topnav__links" id="nav-links">
+      <li><a href="index.html#abstract">Overview</a></li>
+      <li><a href="index.html#tasks">Tasks</a></li>
+      <li><a href="index.html#robot">Robot</a></li>
+      <li><a href="index.html#environment">Scene</a></li>
+      <li><a href="index.html#tactile">Tactile</a></li>
+      <li><a href="tutorial.html">Tutorial</a></li>
+      <li><a href="leaderboard.html" class="is-active" aria-current="page">Leaderboard</a></li>
+    </ul>
+    <ul class="topnav__tools" aria-label="Resources">
+      <li><a href="#" data-soon title="Report, coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg><span>Report</span></a></li>
+      <li><a href="https://github.com/sharpa-robotics/GrimoArena" target="_blank" rel="noopener" title="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg><span>Code</span></a></li>
+      <li><a href="https://huggingface.co/datasets/Sharpa-Robotics/GrimoArena" target="_blank" rel="noopener" title="Dataset on Hugging Face"><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="3.8" rx="5.5" ry="2.2"/><path d="M2.5 3.8v8.4c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2V3.8M2.5 8c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2"/></svg><span>Data</span></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<!-- ───────────────────────────── Leaderboard ─────────────────────────────
+     Both pages use the same validated results from D01 Eval. -->
+<section class="section lb-page" id="leaderboard">
+  <header class="ascent" id="ascent" aria-labelledby="ascent-heading">
+    <img class="ascent__ice" src="assets/img/ice-canyon.webp" width="1914" height="822" fetchpriority="high" alt="">
+    <div class="ascent__title">
+      <a href="index.html#leaderboard">GrimoArena</a>
+      <h1 id="ascent-heading">Leaderboard</h1>
+      <p>Average success rate across A, B, C and D</p>
+    </div>
+    <div class="ascent__plot">
+      <div class="ascent__axis" aria-hidden="true"></div>
+      <div class="route route--agent" role="group" aria-labelledby="agent-heading">
+        <h2 id="agent-heading">Robot-use agents</h2>
+        <div class="route__flag" aria-hidden="true"></div>
+        <div class="route__trail"></div>
+      </div>
+      <div class="route route--traditional" role="group" aria-labelledby="traditional-heading">
+        <h2 id="traditional-heading">Imitation<span> learning</span></h2>
+        <div class="route__flag" aria-hidden="true"></div>
+        <div class="route__trail"></div>
+      </div>
+      <div class="ascent__detail" hidden>
+        <strong></strong><span></span><span></span>
+        <button type="button">View results ↓</button>
+      </div>
+    </div>
+    <a class="ascent__jump" href="#results">Full results <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12m-5-5 5 5 5-5"/></svg></a>
+  </header>
+
+  <div class="container" id="results">
+    <div class="lb-head reveal">
+      <dl class="lb-meta">
+        <div><dt>Tasks</dt><dd>24</dd></div>
+        <div><dt>Conditions</dt><dd>4</dd></div>
+        <div><dt>Episodes / full condition</dt><dd>1,200</dd></div>
+        <div><dt>Ranked policies</dt><dd id="lb-count">&mdash;</dd></div>
+      </dl>
+    </div>
+
+    <div class="lb-boards reveal" role="tablist" aria-label="Leaderboard boards">
+      <button class="lb-board" type="button" role="tab" aria-selected="true" data-board="all">Overall<span class="lb-board__n" data-count="all"></span></button>
+      <button class="lb-board" type="button" role="tab" aria-selected="false" data-board="classic">Classic IL<span class="lb-board__n" data-count="classic"></span></button>
+      <button class="lb-board" type="button" role="tab" aria-selected="false" data-board="vla-wam">VLA / WAM<span class="lb-board__n" data-count="vla-wam"></span></button>
+      <button class="lb-board" type="button" role="tab" aria-selected="false" data-board="agent">RUA<span class="lb-board__n" data-count="agent"></span></button>
+    </div>
+    <p class="lb-board-note" id="lb-board-note"></p>
+
+    <div class="lb-controls reveal">
+      <div class="seg" role="group" aria-label="Metric" id="lb-metric">
+        <button class="seg__btn" type="button" aria-pressed="true" data-metric="success">Success rate</button>
+        <button class="seg__btn" type="button" aria-pressed="false" data-metric="stage">Stage score</button>
+      </div>
+      <p class="lb-hint" id="lb-sort-note">Select a column to sort</p>
+    </div>
+
+    <div class="table-wrap lb-wrap reveal">
+      <table class="lb" id="lb-table" aria-label="Leaderboard: success rate per entry and condition"></table>
+    </div>
+    <p class="lb-foot"><span id="lb-legend"></span> <abbr title="Not reported">NR</abbr> indicates missing results.</p>
+    <p class="lb-foot">Reasoning time counted: the success rate under A when the simulation keeps running while a policy reasons, see <a href="#reasoning">Cost of online reasoning</a>. Change is in points against A with reasoning time excluded; it does not affect the rank. ACT reasons within one control step (33 ms), so its result is kept (–).</p>
+    <p class="lb-foot" id="lb-limited" hidden></p>
+    <p class="lb-foot">A, positions: new initial states. B, lighting: new light level and color. C, scene: new background, floor and table color. D, hard: a stress test whose settings are kept private.</p>
+
+    <section class="rt" id="reasoning" aria-labelledby="rt-heading" hidden>
+      <div class="rt__copy">
+        <h2 id="rt-heading">Cost of online reasoning</h2>
+        <p class="lead">The ranking pauses the simulation while a policy reasons. Here the simulation keeps running, so a slow policy acts late.</p>
+        <table class="rt__limits">
+          <caption>Time limits, as multiples of the longest demonstration</caption>
+          <thead><tr><td></td><th scope="col">Execution</th><th scope="col">Execution + reasoning</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><i class="is-open"></i>Excluded</th><td>1.5×<small>T01: 100 s</small></td><td class="is-none">No limit</td></tr>
+            <tr><th scope="row"><i></i>Counted</th><td>1.5×<small>T01: 100 s</small></td><td><b>3×</b><small>T01: 190 s</small></td></tr>
+          </tbody>
+        </table>
+        <p class="rt__rule">With reasoning time counted, an episode succeeds only if it meets both limits. Limits are rounded up to 10 s.</p>
+      </div>
+      <div class="rt__chart">
+        <p class="rt__legend"><span><i class="is-open"></i>Reasoning time excluded</span><span><i></i>Reasoning time counted</span></p>
+        <table class="rt__table" id="rt-table"></table>
+        <p class="lb-foot">Success rate (%) under A. For RAX and ASPIRE, the time per call is the median per control step. ACT reasons within one control step (33 ms), so it is not shown.</p>
+        <p class="lb-foot">† 3 episodes per task. With reasoning time excluded, an episode may take up to 1 hour including model calls.</p>
+      </div>
+    </section>
+
+    <details class="lb-tasks reveal" id="lb-tasks" open>
+      <summary><span>Results by category and task</span></summary>
+      <div class="lb-controls">
+        <div class="seg" role="tablist" aria-label="Condition" id="lb-cond">
+          <button class="seg__btn" type="button" role="tab" aria-selected="true" data-cond="avg">Average</button>
+          <button class="seg__btn" type="button" role="tab" aria-selected="false" data-cond="all">A · B · C · D</button>
+          <button class="seg__btn" type="button" role="tab" aria-selected="false" data-cond="A"><span>A &middot; </span>Positions</button>
+          <button class="seg__btn" type="button" role="tab" aria-selected="false" data-cond="B"><span>B &middot; </span>Lighting</button>
+          <button class="seg__btn" type="button" role="tab" aria-selected="false" data-cond="C"><span>C &middot; </span>Scene</button>
+          <button class="seg__btn" type="button" role="tab" aria-selected="false" data-cond="D"><span>D &middot; </span>Hard</button>
+        </div>
+        <div class="seg" role="group" aria-label="Task metric" id="lb-task-metric">
+          <button class="seg__btn" type="button" aria-pressed="true" data-metric="success">Success rate</button>
+          <button class="seg__btn" type="button" aria-pressed="false" data-metric="stage">Stage score</button>
+        </div>
+        <div class="rt-switch"><span id="rt-label">Reasoning time</span>
+          <div class="seg" role="group" aria-labelledby="rt-label" id="data-version">
+            <button class="seg__btn" type="button" aria-pressed="true" data-version="">Excluded</button>
+            <button class="seg__btn" type="button" aria-pressed="false" data-version="unpaused">Counted</button>
+          </div></div>
+      </div>
+      <p class="lb-hint" id="lb-detail-note"></p>
+      <div class="table-wrap lb-wrap"><table class="lb-matrix" id="lb-matrix" aria-label="Success rate per task, category and entry"></table></div>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a class="footer__logo" href="https://www.sharpa.com/" target="_blank" rel="noopener">
+      <img src="assets/img/sharpa.svg" alt="Sharpa" width="122" height="24"></a>
+    <p class="footer__note">© 2026 Sharpa Robotics</p>
+    <a class="footer__top" href="#top">Back to top <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+</footer>
+
+</body>
+</html>

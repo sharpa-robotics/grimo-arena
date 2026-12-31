@@ -1,0 +1,116 @@
+{
+ "quicksilver": {
+  "duration": 10.0
+ },
+ "scene_trailer": {
+  "duration": 24.9
+ },
+ "parallel_rooms": {
+  "duration": 14.0
+ },
+ "droid_d01": {
+  "duration": 10.37
+ },
+ "tactile_t14": {
+  "duration": 9.43
+ },
+ "montage": {
+  "duration": 132.5
+ },
+ "T01": {
+  "duration": 36.43,
+  "speed": 4
+ },
+ "T02": {
+  "duration": 40.63,
+  "speed": 5
+ },
+ "T03": {
+  "duration": 27.8,
+  "speed": 3
+ },
+ "T04": {
+  "duration": 21.53,
+  "speed": 2
+ },
+ "T05": {
+  "duration": 38.67,
+  "speed": 4
+ },
+ "T06": {
+  "duration": 54.8,
+  "speed": 6
+ },
+ "T07": {
+  "duration": 56.07,
+  "speed": 6
+ },
+ "T08": {
+  "duration": 54.63,
+  "speed": 6
+ },
+ "T09": {
+  "duration": 17.23,
+  "speed": 2
+ },
+ "T10": {
+  "duration": 32.5,
+  "speed": 4
+ },
+ "T11": {
+  "duration": 34.83,
+  "speed": 4
+ },
+ "T12": {
+  "duration": 35.8,
+  "speed": 4
+ },
+ "T13": {
+  "duration": 24.33,
+  "speed": 3
+ },
+ "T14": {
+  "duration": 54.9,
+  "speed": 6
+ },
+ "T15": {
+  "duration": 35.2,
+  "speed": 4
+ },
+ "T16": {
+  "duration": 19.13,
+  "speed": 2
+ },
+ "T17": {
+  "duration": 23.8,
+  "speed": 3
+ },
+ "T18": {
+  "duration": 22.63,
+  "speed": 3
+ },
+ "T19": {
+  "duration": 27.8,
+  "speed": 3
+ },
+ "T20": {
+  "duration": 23.27,
+  "speed": 3
+ },
+ "T21": {
+  "duration": 19.33,
+  "speed": 2
+ },
+ "T22": {
+  "duration": 44.7,
+  "speed": 5
+ },
+ "T23": {
+  "duration": 93.0,
+  "speed": 10
+ },
+ "T24": {
+  "duration": 61.93,
+  "speed": 7
+ }
+}

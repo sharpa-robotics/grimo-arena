@@ -1,0 +1,28 @@
+/* Language instruction of each task, copied by tools/build_instructions.py from the Sharpa Arena scene files
+   (sharpa_d01/scenes/grimo/T??_*.json, task.instruction) at commit 0318823d 2026-11-27. Do not edit by hand. */
+window.GRIMO_INSTRUCTIONS = {
+  T01: "Lift the full holder with the left hand, then move both pens into the empty holder with the right hand.",
+  T02: "Place all three seasoning bottles upright on the upper shelf of the seasoning rack.",
+  T03: "Place the blue plate on the green placemat, with the fork and knife on the same sides from your seat as the opposite diner's are from theirs.",
+  T04: "Take the book from the desk and stand it upright between the bookends on the second shelf, spine facing out.",
+  T05: "Put both empty cans from the coffee table into the trash bin.",
+  T06: "Open the fridge, place the apple on the designated shelf, and close the door.",
+  T07: "Open the bedside drawer, place the box on top of the cabinet, and close the drawer.",
+  T08: "Open the lower cabinet, move the bowl from its first shelf onto the table, and close the door.",
+  T09: "Insert the power adapter fully into the socket.",
+  T10: "Pick up the plate, pass it to the other hand, and insert it vertically into the designated drying-rack slot.",
+  T11: "Hold the base steady with one hand, seat the kettle on it with the other hand, and then press the kettle's power switch.",
+  T12: "Hang the white mug and the red mug by their handles on two separate pegs of the mug rack.",
+  T13: "Bend down to pick up the hanger from the lower shelf on the left, then hang it on the rail on the right.",
+  T14: "Take the bulb from the grey box and screw it into the lamp socket until it lights up.",
+  T15: "Hold the grinder over the frying pan, turn its top one full turn, then put it back on the counter.",
+  T16: "Use the tongs to pick up the food and place it in the frying pan.",
+  T17: "Use the spatula to flip the food block in the pan while keeping the pan steady with the other hand.",
+  T18: "Sweep all three paper balls into the dustpan.",
+  T19: "Hold the scissors steady, open them to the target angle, and close them to complete one cycle.",
+  T20: "Using both hands, move the storage box from its current shelf up two shelves.",
+  T21: "Push the wheeled chair into the designated space under the table while maintaining steady contact and control.",
+  T22: "Pick up the box from the floor by gripping its opposite sides with both hands, and place it in the designated bookshelf compartment.",
+  T23: "Place the cup on the tray, carry it with both hands to the coffee table, and set the tray down steadily.",
+  T24: "Take the frying pan from deep inside the open lower cabinet and place it on the induction cooker.",
+};

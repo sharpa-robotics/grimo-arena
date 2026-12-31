@@ -1,0 +1,1905 @@
+{
+ "setting": "grimo24_v1",
+ "tasks": {
+  "T01": {
+   "id": "T01",
+   "name": "Tidy the desk stationery",
+   "instruction": "Lift the full holder with the left hand, then move both pens into the empty holder with the right hand.",
+   "limit_s": 100.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "± 5 cm",
+     "y": "-6 to 14 cm",
+     "yaw": "-8 to 12°"
+    },
+    {
+     "name": "pen holder 1",
+     "robot": false,
+     "x": "-10 to 4 cm",
+     "y": "-22 to 8 cm",
+     "yaw": "± 180°"
+    },
+    {
+     "name": "pen holder 2",
+     "robot": false,
+     "x": "-10 to 4 cm",
+     "y": "-8 to 18 cm",
+     "yaw": "± 180°"
+    }
+   ],
+   "followers": [
+    {
+     "name": "marker 1",
+     "follows": "pen holder 2"
+    },
+    {
+     "name": "marker 2",
+     "follows": "pen holder 2"
+    },
+    {
+     "name": "glue stick",
+     "follows": "pen holder 2"
+    },
+    {
+     "name": "prefilled glue",
+     "follows": "pen holder 2"
+    }
+   ],
+   "poses": [],
+   "success": {
+    "rules": [
+     "marker 1 in the target zone of pen holder 1",
+     "marker 2 in the target zone of pen holder 1",
+     "glue stick in the target zone of pen holder 2",
+     "prefilled glue in the target zone of pen holder 2",
+     "pen holder 1 upright, tilted at most 15°",
+     "marker 1, marker 2, pen holder 1 at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "Full holder lifted",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "pen holder 2 at least 0.78 m above the origin of desk"
+     ]
+    },
+    {
+     "name": "Marker in empty holder",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "at least 1 of: marker 1 in the target zone of pen holder 1; marker 2 in the target zone of pen holder 1"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "marker 1 in the target zone of pen holder 1",
+      "marker 2 in the target zone of pen holder 1",
+      "glue stick in the target zone of pen holder 2",
+      "prefilled glue in the target zone of pen holder 2",
+      "pen holder 1 upright, tilted at most 15°",
+      "marker 1, marker 2, pen holder 1 at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T01.jpg"
+  },
+  "T02": {
+   "id": "T02",
+   "name": "Return the spice bottles",
+   "instruction": "Place all three seasoning bottles upright on the upper shelf of the seasoning rack.",
+   "limit_s": 130.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "± 10 cm",
+     "y": "± 10 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "spice bottle 1 1",
+     "robot": false,
+     "x": "-15 to 30 cm",
+     "y": "-50 to 10 cm",
+     "yaw": "± 180°"
+    },
+    {
+     "name": "spice bottle 1 2",
+     "robot": false,
+     "x": "-45 to 0 cm",
+     "y": "-18 to 42 cm",
+     "yaw": "± 180°"
+    },
+    {
+     "name": "spice bottle 1 3",
+     "robot": false,
+     "x": "-3 to 8 cm",
+     "y": "-12 to 30 cm",
+     "yaw": "± 180°"
+    }
+   ],
+   "followers": [],
+   "poses": [],
+   "success": {
+    "rules": [
+     "spice bottle 1 1 in the target zone of spice rack",
+     "spice bottle 1 1 upright, tilted at most 15°",
+     "spice bottle 1 2 in the target zone of spice rack",
+     "spice bottle 1 2 upright, tilted at most 15°",
+     "spice bottle 1 3 in the target zone of spice rack",
+     "spice bottle 1 3 upright, tilted at most 15°",
+     "spice bottle 1 1, spice bottle 1 2, spice bottle 1 3 at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "Bottle lifted",
+     "points": 16.7,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "at least 1 of: spice bottle 1 1 at least 0.03 m above the origin of spice rack; spice bottle 1 2 at least 0.03 m above the origin of spice rack; spice bottle 1 3 at least 0.03 m above the origin of spice rack"
+     ]
+    },
+    {
+     "name": "One bottle on shelf",
+     "points": 16.7,
+     "required": false,
+     "hold_s": 2.0,
+     "rules": [
+      "at least 1 of: spice bottle 1 1 in the target zone of spice rack and spice bottle 1 1 upright, tilted at most 15° and spice bottle 1 1 still (below 0.05 m/s); spice bottle 1 2 in the target zone of spice rack and spice bottle 1 2 upright, tilted at most 15° and spice bottle 1 2 still (below 0.05 m/s); spice bottle 1 3 in the target zone of spice rack and spice bottle 1 3 upright, tilted at most 15° and spice bottle 1 3 still (below 0.05 m/s)"
+     ]
+    },
+    {
+     "name": "Two bottles on shelf",
+     "points": 16.7,
+     "required": false,
+     "hold_s": 2.0,
+     "rules": [
+      "at least 2 of: spice bottle 1 1 in the target zone of spice rack and spice bottle 1 1 upright, tilted at most 15° and spice bottle 1 1 still (below 0.05 m/s); spice bottle 1 2 in the target zone of spice rack and spice bottle 1 2 upright, tilted at most 15° and spice bottle 1 2 still (below 0.05 m/s); spice bottle 1 3 in the target zone of spice rack and spice bottle 1 3 upright, tilted at most 15° and spice bottle 1 3 still (below 0.05 m/s)"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "spice bottle 1 1 in the target zone of spice rack",
+      "spice bottle 1 1 upright, tilted at most 15°",
+      "spice bottle 1 2 in the target zone of spice rack",
+      "spice bottle 1 2 upright, tilted at most 15°",
+      "spice bottle 1 3 in the target zone of spice rack",
+      "spice bottle 1 3 upright, tilted at most 15°",
+      "spice bottle 1 1, spice bottle 1 2, spice bottle 1 3 at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T02.jpg"
+  },
+  "T03": {
+   "id": "T03",
+   "name": "Set the tableware",
+   "instruction": "Place the blue plate on the empty placemat in front of you, with the fork and knife mirroring the setting across the table.",
+   "limit_s": 120.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "-10 to 0 cm",
+     "y": "-9 to 10 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "blue plate",
+     "robot": false,
+     "x": "-6 to 25 cm",
+     "y": "-25 to 12 cm",
+     "yaw": "± 10°"
+    }
+   ],
+   "followers": [
+    {
+     "name": "blue fork",
+     "follows": "blue plate"
+    },
+    {
+     "name": "blue knife",
+     "follows": "blue plate"
+    }
+   ],
+   "poses": [
+    {
+     "group": "reference setting",
+     "options": [
+      "authored",
+      "mirrored"
+     ]
+    },
+    {
+     "group": "cutlery sides",
+     "options": [
+      "authored",
+      "swapped"
+     ]
+    }
+   ],
+   "success": {
+    "rules": [
+     "blue plate in the target zone of blue placemat",
+     "either pink fork in the target zone of pink placemat and blue fork in the target zone of blue placemat and blue knife in the target zone of blue placemat",
+     "blue fork lined up with blue placemat within 25°",
+     "blue knife lined up with blue placemat within 25°",
+     "blue plate, blue fork, blue knife at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "Plate on placemat",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "blue plate in the target zone of blue placemat"
+     ]
+    },
+    {
+     "name": "One utensil placed",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "at least 1 of: either pink fork in the target zone of pink placemat and blue fork in the target zone of blue placemat and blue fork lined up with blue placemat within 25°; either pink fork in the target zone of pink placemat and blue knife in the target zone of blue placemat and blue knife lined up with blue placemat within 25°"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "blue plate in the target zone of blue placemat",
+      "either pink fork in the target zone of pink placemat and blue fork in the target zone of blue placemat and blue knife in the target zone of blue placemat",
+      "blue fork lined up with blue placemat within 25°",
+      "blue knife lined up with blue placemat within 25°",
+      "blue plate, blue fork, blue knife at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T03.jpg"
+  },
+  "T04": {
+   "id": "T04",
+   "name": "Shelve the desk book",
+   "instruction": "Take the book from the desk and stand it upright between the bookends on the second shelf, spine facing out.",
+   "limit_s": 80.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "± 10 cm",
+     "y": "± 10 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "desk book",
+     "robot": false,
+     "x": "-8 to 20 cm",
+     "y": "-7 to 18 cm",
+     "yaw": "± 45°"
+    }
+   ],
+   "followers": [],
+   "poses": [],
+   "success": {
+    "rules": [
+     "desk book in the target zone of wood bookcase 2",
+     "desk book upright, tilted at most 15°",
+     "desk book lined up with wood bookcase 2 within 30°",
+     "desk book at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "Book lifted",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "desk book at least 0.8 m above the origin of desk"
+     ]
+    },
+    {
+     "name": "Book at shelf slot",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "desk book in the target zone of wood bookcase 2"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "desk book in the target zone of wood bookcase 2",
+      "desk book upright, tilted at most 15°",
+      "desk book lined up with wood bookcase 2 within 30°",
+      "desk book at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T04.jpg"
+  },
+  "T05": {
+   "id": "T05",
+   "name": "Clear the cans into the bin",
+   "instruction": "Put both empty cans from the coffee table into the trash bin.",
+   "limit_s": 100.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "± 10 cm",
+     "y": "± 10 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "red drink can",
+     "robot": false,
+     "x": "-33 to 5 cm",
+     "y": "-8 to 57 cm",
+     "yaw": "± 180°"
+    },
+    {
+     "name": "silver drink can",
+     "robot": false,
+     "x": "-13 to 25 cm",
+     "y": "-50 to 15 cm",
+     "yaw": "± 180°"
+    }
+   ],
+   "followers": [],
+   "poses": [
+    {
+     "group": "red drink can",
+     "options": [
+      "upright",
+      "sideways"
+     ]
+    },
+    {
+     "group": "silver drink can",
+     "options": [
+      "upright",
+      "sideways"
+     ]
+    }
+   ],
+   "success": {
+    "rules": [
+     "red drink can at least 90% inside living bin",
+     "silver drink can at least 90% inside living bin",
+     "red drink can, silver drink can at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "Can lifted",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "at least 1 of: red drink can at least 0.53 m above the origin of coffee table; silver drink can at least 0.53 m above the origin of coffee table"
+     ]
+    },
+    {
+     "name": "One can in bin",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "at least 1 of: red drink can at least 90% inside living bin; silver drink can at least 90% inside living bin"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "red drink can at least 90% inside living bin",
+      "silver drink can at least 90% inside living bin",
+      "red drink can, silver drink can at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T05.jpg"
+  },
+  "T06": {
+   "id": "T06",
+   "name": "Put the apple in the fridge",
+   "instruction": "Open the fridge, put the apple inside, and close the door.",
+   "limit_s": 120.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "-10 to 5 cm",
+     "y": "± 10 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "apple",
+     "robot": false,
+     "x": "-7 to 18 cm",
+     "y": "-15 to 12 cm",
+     "yaw": "± 180°"
+    }
+   ],
+   "followers": [],
+   "poses": [],
+   "success": {
+    "rules": [
+     "apple in the target zone of mini fridge",
+     "not (mini fridge door opened at least 3%)",
+     "apple at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "Door opened",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "mini fridge door opened at least 30%"
+     ]
+    },
+    {
+     "name": "Apple in fridge",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "apple in the target zone of mini fridge"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "apple in the target zone of mini fridge",
+      "not (mini fridge door opened at least 3%)",
+      "apple at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T06.jpg"
+  },
+  "T07": {
+   "id": "T07",
+   "name": "Take the box from the bedside drawer",
+   "instruction": "Open the bedside drawer, place the box on top of the cabinet, and close the drawer.",
+   "limit_s": 100.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "-10 to 0 cm",
+     "y": "± 2 cm",
+     "yaw": "± 5°"
+    },
+    {
+     "name": "bedside metal box",
+     "robot": false,
+     "x": "± 5 cm",
+     "y": "± 4 cm",
+     "yaw": "± 45°"
+    }
+   ],
+   "followers": [],
+   "poses": [],
+   "success": {
+    "rules": [
+     "bedside metal box in the target zone of bedside table",
+     "not (bedside drawer opened at least 5%)",
+     "bedside metal box at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "Drawer opened",
+     "points": 16.7,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "bedside drawer opened at least 30%"
+     ]
+    },
+    {
+     "name": "Box lifted",
+     "points": 16.7,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "bedside metal box at least 0.22 m above the origin of bedside table",
+      "bedside metal box at least 0.19 m above the origin of bedside table"
+     ]
+    },
+    {
+     "name": "Box on cabinet",
+     "points": 16.7,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "bedside metal box in the target zone of bedside table"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "bedside metal box in the target zone of bedside table",
+      "not (bedside drawer opened at least 5%)",
+      "bedside metal box at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T07.jpg"
+  },
+  "T08": {
+   "id": "T08",
+   "name": "Open the cabinet and take the bowl",
+   "instruction": "Open the lower cabinet, move the bowl from its first shelf onto the table, and close the door.",
+   "limit_s": 180.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "-10 to 0 cm",
+     "y": "± 10 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "counter blue bowl",
+     "robot": false,
+     "x": "-4 to 8 cm",
+     "y": "± 9 cm",
+     "yaw": "± 180°"
+    }
+   ],
+   "followers": [],
+   "poses": [],
+   "success": {
+    "rules": [
+     "counter blue bowl in the target zone of cabinet right",
+     "counter blue bowl upright, tilted at most 15°",
+     "not (cabinet right l opened at least 3%)",
+     "not (cabinet right r opened at least 3%)",
+     "counter blue bowl at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "Door opened",
+     "points": 16.7,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "either cabinet right l opened at least 30% or cabinet right r opened at least 30%"
+     ]
+    },
+    {
+     "name": "Bowl lifted",
+     "points": 16.7,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "counter blue bowl at least 0.55 m above the origin of cabinet right"
+     ]
+    },
+    {
+     "name": "Bowl on counter",
+     "points": 16.7,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "counter blue bowl in the target zone of cabinet right",
+      "counter blue bowl upright, tilted at most 15°"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "counter blue bowl in the target zone of cabinet right",
+      "counter blue bowl upright, tilted at most 15°",
+      "not (cabinet right l opened at least 3%)",
+      "not (cabinet right r opened at least 3%)",
+      "counter blue bowl at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T08.jpg"
+  },
+  "T09": {
+   "id": "T09",
+   "name": "Plug the adapter into the power strip",
+   "instruction": "Insert the power adapter fully into the socket.",
+   "limit_s": 60.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "-10 to 0 cm",
+     "y": "± 10 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "desk adapter",
+     "robot": false,
+     "x": "-18 to 12 cm",
+     "y": "-12 to 10 cm",
+     "yaw": "± 60°"
+    },
+    {
+     "name": "power strip",
+     "robot": false,
+     "x": "-8 to 10 cm",
+     "y": "± 12 cm",
+     "yaw": "± 30°"
+    }
+   ],
+   "followers": [],
+   "poses": [
+    {
+     "group": "adapter",
+     "options": [
+      "pins down",
+      "sideways"
+     ]
+    }
+   ],
+   "success": {
+    "rules": [
+     "either desk adapter in the target zone of power strip",
+     "desk adapter lined up with power strip within 10°",
+     "desk adapter at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "Adapter lifted",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "desk adapter at least 0.08 m above the origin of power strip"
+     ]
+    },
+    {
+     "name": "Adapter at socket",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "either desk adapter in the target zone of power strip",
+      "desk adapter lined up with power strip within 10°"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "either desk adapter in the target zone of power strip",
+      "desk adapter lined up with power strip within 10°",
+      "desk adapter at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T09.jpg"
+  },
+  "T10": {
+   "id": "T10",
+   "name": "Hand over the plate and rack it",
+   "instruction": "Pick up the plate, pass it to the other hand, and insert it upright into a slot of the drying rack.",
+   "limit_s": 60.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "-10 to 0 cm",
+     "y": "± 10 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "counter pink plate",
+     "robot": false,
+     "x": "-25 to 15 cm",
+     "y": "-25 to 5 cm",
+     "yaw": "± 180°"
+    }
+   ],
+   "followers": [],
+   "poses": [],
+   "success": {
+    "rules": [
+     "counter pink plate in the target zone of dish rack",
+     "counter pink plate lined up with dish rack within 25°",
+     "counter pink plate at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "Plate lifted",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "counter pink plate at least 0.05 m above the origin of dish rack",
+      "counter pink plate at least 0.04 m above the origin of dish rack"
+     ]
+    },
+    {
+     "name": "Plate in rack",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "counter pink plate in the target zone of dish rack"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "counter pink plate in the target zone of dish rack",
+      "counter pink plate lined up with dish rack within 25°",
+      "counter pink plate at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T10.jpg"
+  },
+  "T11": {
+   "id": "T11",
+   "name": "Return the kettle to its base",
+   "instruction": "Hold the base steady with one hand, seat the kettle on it with the other, then press the power switch.",
+   "limit_s": 60.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "-10 to 0 cm",
+     "y": "± 10 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "kettle",
+     "robot": false,
+     "x": "-12 to 25 cm",
+     "y": "-3 to 40 cm",
+     "yaw": "± 60°"
+    },
+    {
+     "name": "kettle power base",
+     "robot": false,
+     "x": "-30 to 10 cm",
+     "y": "-40 to 10 cm",
+     "yaw": "± 90°"
+    }
+   ],
+   "followers": [],
+   "poses": [],
+   "success": {
+    "rules": [
+     "kettle in the target zone of kettle power base",
+     "kettle upright, tilted at most 7°",
+     "kettle switch turned at least 6°",
+     "kettle at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "Kettle lifted",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "kettle at least 0.03 m above the origin of kettle power base"
+     ]
+    },
+    {
+     "name": "Kettle seated",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "kettle in the target zone of kettle power base",
+      "kettle upright, tilted at most 7°"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "kettle in the target zone of kettle power base",
+      "kettle upright, tilted at most 7°",
+      "kettle switch turned at least 6°",
+      "kettle at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T11.jpg"
+  },
+  "T12": {
+   "id": "T12",
+   "name": "Hang the mugs on the mug tree",
+   "instruction": "Hang the white mug and the red mug by their handles on two separate pegs of the mug rack.",
+   "limit_s": 60.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "-10 to 0 cm",
+     "y": "± 10 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "tree red mug",
+     "robot": false,
+     "x": "± 10 cm",
+     "y": "-7 to 18 cm",
+     "yaw": "± 75°"
+    },
+    {
+     "name": "tree white mug",
+     "robot": false,
+     "x": "± 10 cm",
+     "y": "-18 to 15 cm",
+     "yaw": "± 75°"
+    }
+   ],
+   "followers": [],
+   "poses": [],
+   "success": {
+    "rules": [
+     "tree red mug and tree white mug in separate slots of mug tree stand",
+     "tree red mug, tree white mug at rest (below 0.2 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "Mug lifted",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "at least 1 of: tree red mug at least 0.8 m above the origin of dining table; tree white mug at least 0.8 m above the origin of dining table"
+     ]
+    },
+    {
+     "name": "One mug hung",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 2.0,
+     "rules": [
+      "at least 1 of: either tree red mug in the target zone of mug tree stand and tree red mug still (below 0.2 m/s); either tree white mug in the target zone of mug tree stand and tree white mug still (below 0.2 m/s)"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "tree red mug and tree white mug in separate slots of mug tree stand",
+      "tree red mug, tree white mug at rest (below 0.2 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T12.jpg"
+  },
+  "T13": {
+   "id": "T13",
+   "name": "Hang the hanger on the rail",
+   "instruction": "Bend down, take the hanger from the lower-left shelf, and hang it on the rail on the right.",
+   "limit_s": 90.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "± 10 cm",
+     "y": "± 10 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "hanger 1",
+     "robot": false,
+     "x": "0 to 10 cm",
+     "y": "± 15 cm",
+     "yaw": "± 30°"
+    }
+   ],
+   "followers": [],
+   "poses": [],
+   "success": {
+    "rules": [
+     "hanger 1 in the target zone of white wardrobe",
+     "hanger 1 upright, tilted at most 20°"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "Hanger lifted",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "hanger 1 at least 0.66 m above the origin of white wardrobe"
+     ]
+    },
+    {
+     "name": "Hanger at rail height",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "hanger 1 in the target zone of white wardrobe"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "hanger 1 in the target zone of white wardrobe",
+      "hanger 1 upright, tilted at most 20°"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T13.jpg"
+  },
+  "T14": {
+   "id": "T14",
+   "name": "Install the light bulb",
+   "instruction": "Take the bulb from the grey box and screw it into the lamp socket until it lights up.",
+   "limit_s": 160.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "-10 to 0 cm",
+     "y": "± 10 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "bulb storage box",
+     "robot": false,
+     "x": "± 10 cm",
+     "y": "± 10 cm",
+     "yaw": "± 45°"
+    },
+    {
+     "name": "lamp stand",
+     "robot": false,
+     "x": "± 10 cm",
+     "y": "± 10 cm",
+     "yaw": "± 180°"
+    }
+   ],
+   "followers": [
+    {
+     "name": "light bulb",
+     "follows": "bulb storage box"
+    }
+   ],
+   "poses": [],
+   "success": {
+    "rules": [
+     "light bulb in the target zone of lamp stand",
+     "light bulb upright, tilted at most 8°",
+     "lamp stand upright, tilted at most 10°",
+     "bulb lit",
+     "light bulb, lamp stand at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "Bulb lifted",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.5,
+     "rules": [
+      "light bulb at least 0.05 m above the origin of bulb storage box",
+      "light bulb at least 0.82 m above the origin of desk"
+     ]
+    },
+    {
+     "name": "Bulb at socket",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "light bulb in the target zone of lamp stand",
+      "light bulb upright, tilted at most 8°"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "light bulb in the target zone of lamp stand",
+      "light bulb upright, tilted at most 8°",
+      "lamp stand upright, tilted at most 10°",
+      "bulb lit",
+      "light bulb, lamp stand at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T14.jpg"
+  },
+  "T15": {
+   "id": "T15",
+   "name": "Grind pepper into the pan",
+   "instruction": "Hold the grinder over the frying pan, turn its top one full turn, then put it back on the counter.",
+   "limit_s": 100.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "-10 to 0 cm",
+     "y": "± 10 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "pepper mill",
+     "robot": false,
+     "x": "-12 to 30 cm",
+     "y": "-18 to 12 cm",
+     "yaw": "± 180°"
+    },
+    {
+     "name": "hanging frying pan",
+     "robot": false,
+     "x": "-10 to 0 cm",
+     "y": "± 10 cm",
+     "yaw": "± 30°"
+    }
+   ],
+   "followers": [
+    {
+     "name": "pan toast",
+     "follows": "hanging frying pan"
+    }
+   ],
+   "poses": [],
+   "success": {
+    "rules": [
+     "pepper mill in the target zone of cabinet middle",
+     "pepper mill upright, tilted at most 10°",
+     "pepper mill at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": [
+     "Pepper ground over pan"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Mill lifted",
+     "points": 16.7,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "pepper mill at least 0.07 m above the origin of hanging frying pan"
+     ]
+    },
+    {
+     "name": "Mill over pan",
+     "points": 16.7,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "pepper mill in the target zone of hanging frying pan",
+      "pepper mill upright, tilted at most 30°"
+     ]
+    },
+    {
+     "name": "Pepper ground over pan",
+     "points": 16.7,
+     "required": true,
+     "hold_s": 0.2,
+     "rules": [
+      "either pepper mill cap rotation turned at least 360° or pepper mill cap rotation turned at most -360°",
+      "pepper mill in the target zone of hanging frying pan",
+      "pepper mill upright, tilted at most 30°"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "pepper mill in the target zone of cabinet middle",
+      "pepper mill upright, tilted at most 10°",
+      "pepper mill at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T15.jpg"
+  },
+  "T16": {
+   "id": "T16",
+   "name": "Tong the food into the pan",
+   "instruction": "Use the tongs to pick up the food and place it in the frying pan.",
+   "limit_s": 50.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "-10 to 0 cm",
+     "y": "± 10 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "kitchen tongs",
+     "robot": false,
+     "x": "± 2 cm",
+     "y": "-2 to 3 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "fried egg",
+     "robot": false,
+     "x": "± 10 cm",
+     "y": "± 3 cm",
+     "yaw": "± 180°"
+    },
+    {
+     "name": "hanging frying pan",
+     "robot": false,
+     "x": "-6 to 0 cm",
+     "y": "± 2 cm",
+     "yaw": "± 20°"
+    }
+   ],
+   "followers": [],
+   "poses": [],
+   "success": {
+    "rules": [
+     "fried egg in the target zone of hanging frying pan",
+     "fried egg at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "Tongs lifted",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "kitchen tongs at least 0.94 m above the origin of dining table"
+     ]
+    },
+    {
+     "name": "Food lifted",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "fried egg at least 0.03 m above the origin of hanging frying pan"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "fried egg in the target zone of hanging frying pan",
+      "fried egg at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T16.jpg"
+  },
+  "T17": {
+   "id": "T17",
+   "name": "Flip the food with a spatula",
+   "instruction": "Use the spatula to flip the food block in the pan while keeping the pan steady with the other hand.",
+   "limit_s": 80.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "-10 to 0 cm",
+     "y": "± 10 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "hanging frying pan",
+     "robot": false,
+     "x": "-8 to 0 cm",
+     "y": "-5 to 0 cm",
+     "yaw": "± 30°"
+    },
+    {
+     "name": "wooden spatula",
+     "robot": false,
+     "x": "-5 to 2 cm",
+     "y": "-5 to 4 cm",
+     "yaw": "± 15°"
+    }
+   ],
+   "followers": [
+    {
+     "name": "pan toast",
+     "follows": "hanging frying pan"
+    }
+   ],
+   "poses": [],
+   "success": {
+    "rules": [
+     "pan toast in the target zone of hanging frying pan",
+     "pan toast lined up with hanging frying pan within 30°",
+     "hanging frying pan in the target zone of cooktop",
+     "pan toast at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": [
+     "Spatula at food"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Spatula at food",
+     "points": 25.0,
+     "required": true,
+     "hold_s": 0.5,
+     "rules": [
+      "wooden spatula in the target zone of pan toast"
+     ]
+    },
+    {
+     "name": "Food flipped",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "pan toast lined up with hanging frying pan within 30°"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "pan toast in the target zone of hanging frying pan",
+      "pan toast lined up with hanging frying pan within 30°",
+      "hanging frying pan in the target zone of cooktop",
+      "pan toast at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T17.jpg"
+  },
+  "T18": {
+   "id": "T18",
+   "name": "Sweep up the paper balls",
+   "instruction": "Sweep all three paper balls into the dustpan.",
+   "limit_s": 80.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "± 5 cm",
+     "y": "± 10 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "dustpan",
+     "robot": false,
+     "x": "± 8 cm",
+     "y": "-10 to 8 cm",
+     "yaw": "± 30°"
+    },
+    {
+     "name": "paper ball 1",
+     "robot": false,
+     "x": "-6 to 10 cm",
+     "y": "± 10 cm",
+     "yaw": "± 180°"
+    },
+    {
+     "name": "paper ball 2",
+     "robot": false,
+     "x": "-6 to 10 cm",
+     "y": "± 10 cm",
+     "yaw": "± 180°"
+    },
+    {
+     "name": "paper ball 3",
+     "robot": false,
+     "x": "-6 to 10 cm",
+     "y": "± 10 cm",
+     "yaw": "± 180°"
+    }
+   ],
+   "followers": [
+    {
+     "name": "desk brush",
+     "follows": "dustpan"
+    }
+   ],
+   "poses": [],
+   "success": {
+    "rules": [
+     "paper ball 1 in the target zone of dustpan",
+     "paper ball 2 in the target zone of dustpan",
+     "paper ball 3 in the target zone of dustpan",
+     "paper ball 1, paper ball 2, paper ball 3 at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "One ball in dustpan",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "at least 1 of: paper ball 1 in the target zone of dustpan; paper ball 2 in the target zone of dustpan; paper ball 3 in the target zone of dustpan"
+     ]
+    },
+    {
+     "name": "Two balls in dustpan",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "at least 2 of: paper ball 1 in the target zone of dustpan; paper ball 2 in the target zone of dustpan; paper ball 3 in the target zone of dustpan"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "paper ball 1 in the target zone of dustpan",
+      "paper ball 2 in the target zone of dustpan",
+      "paper ball 3 in the target zone of dustpan",
+      "paper ball 1, paper ball 2, paper ball 3 at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T18.jpg"
+  },
+  "T19": {
+   "id": "T19",
+   "name": "Open and close the scissors",
+   "instruction": "Hold the scissors steady, open the blades at least 20 degrees, then close them fully.",
+   "limit_s": 70.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "-10 to 0 cm",
+     "y": "± 10 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "pen holder 1",
+     "robot": false,
+     "x": "-12 to 5 cm",
+     "y": "-12 to 15 cm",
+     "yaw": "± 45°"
+    }
+   ],
+   "followers": [
+    {
+     "name": "scissors",
+     "follows": "pen holder 1"
+    },
+    {
+     "name": "glue stick",
+     "follows": "pen holder 1"
+    }
+   ],
+   "poses": [],
+   "success": {
+    "rules": [
+     "not (scissors opened at least 5%)",
+     "scissors at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 0.5,
+    "required_stages": [
+     "Scissors out of holder",
+     "Blades opened",
+     "Blades closed"
+    ]
+   },
+   "stages": [
+    {
+     "name": "Scissors out of holder",
+     "points": 25.0,
+     "required": true,
+     "hold_s": 0.1,
+     "rules": [
+      "not (scissors opened at least 5%)",
+      "scissors at least 0.87 m above the origin of desk"
+     ]
+    },
+    {
+     "name": "Blades opened",
+     "points": 25.0,
+     "required": true,
+     "hold_s": 0.2,
+     "rules": [
+      "scissors opened at least 22%",
+      "scissors at least 0.87 m above the origin of desk"
+     ]
+    },
+    {
+     "name": "Blades closed",
+     "points": 0,
+     "required": true,
+     "hold_s": 0.1,
+     "rules": [
+      "not (scissors opened at least 5%)",
+      "scissors at least 0.87 m above the origin of desk"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 0.5,
+     "rules": [
+      "not (scissors opened at least 5%)",
+      "scissors at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T19.jpg"
+  },
+  "T20": {
+   "id": "T20",
+   "name": "Put the box on the upper shelf",
+   "instruction": "Using both hands, move the storage box from its current shelf up two shelves.",
+   "limit_s": 70.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "± 10 cm",
+     "y": "± 10 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "floor storage box",
+     "robot": false,
+     "x": "-8 to 12 cm",
+     "y": "± 28 cm",
+     "yaw": "± 25°"
+    }
+   ],
+   "followers": [],
+   "poses": [],
+   "success": {
+    "rules": [
+     "floor storage box in the target zone of white shelf",
+     "floor storage box upright, tilted at most 10°",
+     "floor storage box at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "Box lifted",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "floor storage box at least 0.66 m above the origin of white shelf"
+     ]
+    },
+    {
+     "name": "Box at target height",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "floor storage box at least 1.45 m above the origin of white shelf"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "floor storage box in the target zone of white shelf",
+      "floor storage box upright, tilted at most 10°",
+      "floor storage box at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T20.jpg"
+  },
+  "T21": {
+   "id": "T21",
+   "name": "Push the chair under the desk",
+   "instruction": "Push the wheeled chair under the desk while keeping steady contact and control.",
+   "limit_s": 70.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "-10 to 5 cm",
+     "y": "-10 to 5 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "office chair",
+     "robot": false,
+     "x": "-20 to 25 cm",
+     "y": "± 30 cm",
+     "yaw": "± 60°"
+    }
+   ],
+   "followers": [],
+   "poses": [],
+   "success": {
+    "rules": [
+     "office chair in the target zone of desk",
+     "office chair seat lined up with desk within 30°",
+     "office chair at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "Chair near desk",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "office chair in the target zone of desk"
+     ]
+    },
+    {
+     "name": "Chair partly under desk",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "office chair in the target zone of desk"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "office chair in the target zone of desk",
+      "office chair seat lined up with desk within 30°",
+      "office chair at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T21.jpg"
+  },
+  "T22": {
+   "id": "T22",
+   "name": "Move the floor box into the bookcase",
+   "instruction": "Pick up the box from the floor with both hands and place it on the third shelf of the nearer wooden bookcase.",
+   "limit_s": 100.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "± 5 cm",
+     "y": "-10 to 5 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "floor storage box",
+     "robot": false,
+     "x": "± 8 cm",
+     "y": "± 10 cm",
+     "yaw": "± 20°"
+    }
+   ],
+   "followers": [],
+   "poses": [],
+   "success": {
+    "rules": [
+     "floor storage box in the target zone of wood bookcase 2",
+     "floor storage box upright, tilted at most 10°",
+     "floor storage box at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "Box lifted",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "floor storage box at least 0.1 m above the origin of wood bookcase 2"
+     ]
+    },
+    {
+     "name": "Box at shelf height",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "floor storage box at least 0.7 m above the origin of wood bookcase 2"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "floor storage box in the target zone of wood bookcase 2",
+      "floor storage box upright, tilted at most 10°",
+      "floor storage box at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T22.jpg"
+  },
+  "T23": {
+   "id": "T23",
+   "name": "Serve the cups to the coffee table",
+   "instruction": "Place the cup on the tray, carry it with both hands to the coffee table, and set the tray down steadily.",
+   "limit_s": 180.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "-10 to 0 cm",
+     "y": "± 10 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "serving tray",
+     "robot": false,
+     "x": "-3 to 12 cm",
+     "y": "-12 to 15 cm",
+     "yaw": "± 20°"
+    },
+    {
+     "name": "tray white mug",
+     "robot": false,
+     "x": "0 to 40 cm",
+     "y": "-5 to 20 cm",
+     "yaw": "± 180°"
+    }
+   ],
+   "followers": [],
+   "poses": [],
+   "success": {
+    "rules": [
+     "serving tray in the target zone of coffee table",
+     "serving tray upright, tilted at most 5°",
+     "serving tray lined up with coffee table within 20°",
+     "tray white mug in the target zone of serving tray",
+     "tray white mug upright, tilted at most 15°",
+     "serving tray, tray white mug at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "Cup on tray",
+     "points": 16.7,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "tray white mug in the target zone of serving tray",
+      "tray white mug upright, tilted at most 15°"
+     ]
+    },
+    {
+     "name": "Tray lifted with cup",
+     "points": 16.7,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "serving tray at least 0.87 m above the origin of coffee table",
+      "tray white mug in the target zone of serving tray",
+      "tray white mug upright, tilted at most 15°"
+     ]
+    },
+    {
+     "name": "Tray over table",
+     "points": 16.7,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "serving tray in the target zone of coffee table"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "serving tray in the target zone of coffee table",
+      "serving tray upright, tilted at most 5°",
+      "serving tray lined up with coffee table within 20°",
+      "tray white mug in the target zone of serving tray",
+      "tray white mug upright, tilted at most 15°",
+      "serving tray, tray white mug at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T23.jpg"
+  },
+  "T24": {
+   "id": "T24",
+   "name": "Move the pan from the cabinet to the stove",
+   "instruction": "Take the frying pan from deep inside the open lower cabinet and place it on the induction cooker.",
+   "limit_s": 100.0,
+   "randomization": [
+    {
+     "name": "robot",
+     "robot": true,
+     "x": "-10 to 0 cm",
+     "y": "0 to 10 cm",
+     "yaw": "± 10°"
+    },
+    {
+     "name": "hanging frying pan",
+     "robot": false,
+     "x": "± 8 cm",
+     "y": "± 12 cm",
+     "yaw": "± 60°"
+    }
+   ],
+   "followers": [],
+   "poses": [],
+   "success": {
+    "rules": [
+     "hanging frying pan in the target zone of cooktop",
+     "hanging frying pan upright, tilted at most 10°",
+     "hanging frying pan at rest (below 0.05 m/s)"
+    ],
+    "hold_s": 1.0,
+    "required_stages": []
+   },
+   "stages": [
+    {
+     "name": "Pan lifted",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "hanging frying pan at least 0.15 m above the origin of cabinet middle",
+      "hanging frying pan at least 0.07 m above the origin of cabinet middle"
+     ]
+    },
+    {
+     "name": "Pan above cooktop",
+     "points": 25.0,
+     "required": false,
+     "hold_s": 0.2,
+     "rules": [
+      "hanging frying pan in the target zone of cooktop"
+     ]
+    },
+    {
+     "name": "Success",
+     "points": 50.0,
+     "required": true,
+     "hold_s": 1.0,
+     "rules": [
+      "hanging frying pan in the target zone of cooktop",
+      "hanging frying pan upright, tilted at most 10°",
+      "hanging frying pan at rest (below 0.05 m/s)"
+     ],
+     "final": true
+    }
+   ],
+   "success_image": "assets/img/tasks/success/T24.jpg"
+  }
+ }
+}

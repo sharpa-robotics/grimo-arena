@@ -1,0 +1,101 @@
+/* The room scan and the simulation share a single figure. */
+.explorer { margin-bottom: var(--block-gap); }
+#environment .study + .feature { margin-top: var(--block-gap); }
+.scan__views, .scan__tools, .scan__bar { display: flex; align-items: center; }
+.scan button {
+  border: 0; padding: 0; cursor: pointer; background: transparent; letter-spacing: 0;
+  color: var(--text-muted); transition: color .16s, box-shadow .16s;
+}
+/* Text and the sim/real choice on the left, the picture on the right (same grid as the asset viewer below). */
+.explorer { display: grid; gap: var(--gap) var(--spread); align-items: start; }
+.explorer__copy > p { margin-top: 1rem; line-height: 1.55; color: var(--text-soft); max-width: 41ch; font-size: var(--t-body); }
+.explorer__copy > p a { color: var(--accent-ink); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+.explorer__copy > p a:hover { text-decoration-thickness: 2px; }
+.explorer__tabs { margin-top: clamp(1.45rem, 2.25vw, 2.5rem); border-bottom: 1px solid var(--hair); }
+.explorer__tabs button {
+  position: relative; width: 100%; background: none; border: 0; border-top: 1px solid var(--hair);
+  text-align: left; cursor: pointer; padding: .7rem .3rem .7rem 0; display: flex; gap: 1.25rem; align-items: center;
+  color: var(--text-soft); font: 400 clamp(1rem, 1.44vw, 1.38rem)/1.25 var(--font); letter-spacing: -.012em;
+  transition: color .16s;
+}
+.explorer__tabs img {
+  width: clamp(4.6rem, 6vw, 6.25rem); aspect-ratio: 144 / 103; height: auto; object-fit: cover; border-radius: .28rem;
+  transition: transform .4s var(--ease);
+}
+.explorer__tabs button:hover img { transform: scale(1.07); }
+.explorer__tabs small {
+  display: block; font: .68rem/1.4 var(--font); color: var(--text-muted);
+  letter-spacing: .035em; text-transform: uppercase; margin-top: .4rem;
+}
+.explorer__tabs button::after {
+  content: ''; flex: none; width: .55rem; height: .55rem; border-radius: 50%; margin-left: auto; border: 1px solid #a3a9b2;
+}
+.explorer__tabs button:is(:hover, [aria-pressed=true]) { color: var(--ink); }
+.explorer__tabs button[aria-pressed=true]::after { border-color: var(--signal); background: var(--signal); box-shadow: 0 0 0 4px #f44d271e; }
+.explorer__media { min-width: 0; }
+@media (min-width: 861px) {
+  .explorer { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+}
+.scan__stage {
+  position: relative; overflow: hidden; isolation: isolate; background: var(--bg-2); border-radius: var(--r-md);
+  aspect-ratio: 16 / 9; color: white; user-select: none; -webkit-user-select: none;
+}
+.scan__stage img, .scan__surface, .scan canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scan__surface { cursor: grab; touch-action: none; -webkit-touch-callout: none; }
+.scan__surface:active { cursor: grabbing; }
+.scan__surface:focus-visible { outline-offset: -3px; outline-color: white; }
+.scan__bar {
+  position: absolute; inset: auto 0 0; justify-content: space-between; gap: .5rem; align-items: end;
+  background: linear-gradient(transparent, #0c0d1066); pointer-events: none;
+  padding: 3.5rem var(--inset) var(--inset);
+}
+.scan { --inset: clamp(.8rem, 1.7vw, 1.55rem); }
+.scan__tools, .scan button.scan__move {
+  pointer-events: auto; color: var(--ink); border-radius: 2rem; box-shadow: 0 1px 6px #0001;
+  background: rgba(255,255,255,.94); backdrop-filter: blur(10px);
+}
+.scan button.scan__move {
+  position: absolute; top: var(--inset); right: var(--inset); display: flex; align-items: center; gap: .5rem;
+  padding: .6rem 1rem; font-weight: 400; font-size: 1rem;
+}
+.scan button.scan__move[aria-pressed=true] { background: var(--ink); color: white; }
+.scan button.scan__move:hover { box-shadow: 0 1px 8px #16171a42; }
+.scan__tools { padding-inline: .25rem; }
+.scan__tools button { display: grid; place-items: center; width: 2.45rem; height: 2.55rem; color: inherit; }
+.scan__tools button:hover { color: var(--accent-ink); }
+.scan svg { width: 1.175rem; height: 1.175rem; stroke-width: 1.6; }
+.scan__move svg { width: 1.04rem; height: 1.04rem; }
+#scan-help { font-size: 1rem; text-shadow: 0 1px 4px #0008; padding: .54rem 0; line-height: 1.45; }
+.scan__status {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); text-align: center;
+  padding: .6rem 1rem; font-size: 1rem; background: #111214c9; border-radius: .45rem; pointer-events: none;
+}
+.scan__views { width: 100%; justify-content: center; column-gap: clamp(1rem, 3.25vw, 3.75rem); min-height: 3.65rem; }
+.scan__views button { padding: 1.1rem 0; font-size: clamp(1rem,1.25vw,1.12rem); font-weight: 400; }
+.scan__views button[aria-pressed=true] { font-weight: 700; }
+.scan__views button::before {
+  display: inline-block; content: ''; width: .39rem; height: .39rem; border-radius: 50%;
+  margin: 0 .48rem .16rem 0; background: var(--signal); opacity: 0;
+}
+.scan__views button[aria-pressed=true]::before { opacity: 1; }
+.scan:is(:fullscreen,.is-full) { display: flex; flex-direction: column; background: #101113; }
+.scan:is(:fullscreen,.is-full) .scan__stage { flex: 1; width: 100%; min-height: 0; border-radius: 0; aspect-ratio: auto; }
+.scan:is(:fullscreen,.is-full) .scan__views button { color: #bbb; }
+.scan:is(:fullscreen,.is-full) .scan__views button:is(:hover,[aria-pressed=true]) { color: white; }
+.scan:is(:fullscreen,.is-full) [data-scan=full] svg { transform: rotate(180deg) scale(.76); }
+.scan.is-full { position: fixed; inset: 0; z-index: 200; }
+html:has(.scan.is-full) { overflow: hidden; }
+body:has(.scan.is-full) .explorer { transform: none; position: relative; z-index: 200; }
+@media (max-width: 680px) {
+  .explorer__tabs button { font-size: clamp(.93rem, 4.25vw, 1.12rem); }
+  .scan__stage { aspect-ratio: 5 / 4; }
+  .scan__tools button { width: 2.17rem; height: 2.38rem; }
+  .scan button.scan__move { font-size: .92rem; padding: .54rem .8rem; }
+  #scan-help { font-size: .87rem; line-height: 1.35; white-space: pre-line; padding-block: 0; }
+  .scan__views { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; padding-block: .45rem; }
+  .scan__views button { padding: .67rem 0; font-size: .95rem; }
+}
+@media (max-height: 520px) {
+  .scan:is(:fullscreen,.is-full) .scan__views { display: flex; gap: .5rem; justify-content: space-evenly; min-height: 0; padding: 0; }
+  .scan:is(:fullscreen,.is-full) .scan__views button { font-size: .8rem; padding: .75rem 0; }
+}

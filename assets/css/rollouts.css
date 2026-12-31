@@ -1,0 +1,193 @@
+/* Rollouts page (rollouts.html): evaluation videos of each leaderboard entry and task.
+   Loaded after style.css and smooth.css. */
+
+.ro { padding-bottom: var(--section-gap); }
+.ro h2::before { content: none; display: none; }
+.ro-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.7rem; }
+.ro-top a { color: var(--text-muted); text-decoration: none; font-size: 1rem; }
+.ro-top a:hover { color: var(--ink); }
+
+.ro-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.25rem 2.5rem;
+  padding-bottom: 1.5rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--hair-strong);
+}
+.ro-head__text { min-width: 0; flex: 1 1 28rem; }
+.ro-kicker {
+  display: flex; align-items: center; gap: 0.45rem; margin: 0 0 0.45rem;
+  font-size: var(--t-label); letter-spacing: var(--k-label); text-transform: uppercase; color: var(--text-muted);
+}
+.ro-kicker[style]::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--dot); }
+.ro-title {
+  display: flex; align-items: center; gap: 0.55em; margin: 0;
+  font-size: var(--t-h2); font-weight: 400; line-height: 1.05; letter-spacing: var(--k-display); color: var(--ink);
+}
+.ro-title .method-mark { width: 0.72em; height: 0.72em; }
+.ro-meta { margin: 0.7rem 0 0; max-width: 48rem; font-size: var(--t-small); color: var(--text-soft); }
+
+.ro-side { display: flex; align-items: flex-end; gap: 1rem; }
+.ro-pick, .ro-task-pick {
+  display: grid; gap: 0.35rem;
+  font-size: var(--t-label); letter-spacing: var(--k-label); text-transform: uppercase; color: var(--text-muted);
+}
+.ro-pick select, .ro-task-pick select {
+  appearance: none; -webkit-appearance: none; max-width: 19rem; height: 2.6rem; padding: 0 2.3rem 0 1rem;
+  font: inherit; font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--ink); cursor: pointer;
+  border: 1px solid var(--hair-strong); border-radius: 99px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23111214' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 0.85rem center / 0.85rem;
+}
+.ro-demo {
+  position: relative; display: block; width: 13rem; aspect-ratio: 16 / 9; padding: 0; border: 0; overflow: hidden;
+  border-radius: var(--r-md); background: #0d0e10; cursor: zoom-in; box-shadow: var(--shadow-plate);
+}
+.ro-demo img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: opacity 0.2s; }
+.ro-demo:hover img { opacity: 1; }
+.ro-demo span {
+  position: absolute; left: 0.55rem; bottom: 0.45rem; display: flex; align-items: center; gap: 0.35rem;
+  font-size: 0.88rem; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+.ro-demo svg { width: 0.7rem; height: 0.7rem; fill: currentColor; }
+
+/* Policy view: task list beside a grid of layouts × conditions. */
+.ro-body[data-view='policy'] {
+  display: grid; grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: start;
+}
+.ro-tasks {
+  position: sticky; top: calc(var(--nav-h) + 1rem); max-height: calc(100vh - var(--nav-h) - 2rem); overflow: auto;
+  padding-right: 0.25rem; overscroll-behavior: contain;
+}
+.ro-tasks__cat {
+  display: flex; align-items: center; gap: 0.45rem; margin: 1.1rem 0 0.3rem;
+  font-size: 0.78rem; letter-spacing: var(--k-label); text-transform: uppercase; color: var(--text-muted);
+}
+.ro-tasks__cat:first-child { margin-top: 0; }
+.ro-tasks__cat::before { content: ''; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--dot); }
+.ro-task {
+  display: grid; grid-template-columns: 2.3rem minmax(0, 1fr) auto; gap: 0.4rem; align-items: baseline;
+  padding: 0.36rem 0.6rem; border-radius: var(--r-sm); font-size: 0.98rem; line-height: 1.3; color: var(--text); text-decoration: none;
+}
+.ro-task b { font-size: 0.8rem; color: var(--text-muted); }
+.ro-task i { font-style: normal; font-size: 0.9rem; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.ro-task:hover { background: var(--tint); }
+.ro-task[aria-current='true'] { background: var(--ink); color: #fff; }
+.ro-task[aria-current='true'] b, .ro-task[aria-current='true'] i { color: rgba(255, 255, 255, 0.72); }
+.ro-task-pick { display: none; margin-bottom: 1.1rem; }
+
+.ro-panel { min-width: 0; }
+.ro-panel__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1.5rem; margin-bottom: 1.1rem; }
+.ro-panel__head h2 { margin: 0; font-size: var(--t-h3); font-weight: 400; line-height: 1.15; color: var(--ink); }
+.ro-panel__head h2 b { margin-right: 0.45rem; font-size: 0.6em; color: var(--text-muted); }
+.ro-link { font-size: 1rem; color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; white-space: nowrap; }
+
+.ro-grid--policy { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 0.75rem clamp(0.6rem, 1.2vw, 1rem); }
+.ro-col {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin: 0; white-space: nowrap;
+  font-size: var(--t-label); letter-spacing: var(--k-label); text-transform: uppercase; color: var(--text-muted);
+}
+.ro-col--all { grid-column: 1 / -1; justify-content: flex-start; }
+.ro-col span { font-size: 1.5rem; line-height: 1; letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; color: var(--ink); }
+.ro-card .ro-layout { margin-top: 0.35rem; font-size: 0.9rem; color: var(--text-muted); }
+
+/* Every episode of a condition: a thumbnail per layout. Green frame and tick: success; bottom bar: stages reached. */
+.ro-eps { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--hair); }
+.ro-eps__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.4rem 1rem; margin-bottom: 0.8rem; }
+.ro-eps__title { margin: 0; font-size: 1.15rem; color: var(--ink); }
+.ro-eps__tabs { margin-bottom: 0.9rem; }
+.ro-eps__tabs b { margin-left: 0.5rem; font-weight: 400; font-variant-numeric: tabular-nums; opacity: 0.65; }
+.ro-legend { display: flex; align-items: center; gap: 0.4rem; margin: 0; font-size: 0.88rem; color: var(--text-muted); }
+.ro-legend .ro-ep__ok { position: static; }
+.ro-legend__bar { width: 1.5rem; height: 4px; margin-left: 0.8rem; border-radius: 2px; overflow: hidden; background: #c9cdd1; }
+.ro-legend__bar i { display: block; width: 55%; height: 100%; background: #4cc38a; }
+.ro-eps__cells { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+/* Agents: one grid per round. */
+.ro-round { display: flex; align-items: baseline; gap: 0.5rem; margin: 1rem 0 0.45rem; font-size: 0.85rem; color: var(--ink); }
+.ro-round:first-child { margin-top: 0; }
+.ro-round b, .ro-round span { font-weight: 400; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.ro-ep { position: relative; display: block; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 4px; overflow: hidden; background: var(--hair); cursor: pointer; }
+.ro-ep img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 240ms ease, filter 240ms ease; }
+.ro-ep.is-f img { filter: saturate(0.45); }
+.ro-ep.is-s::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px #1d7a4c; pointer-events: none; }
+.ro-ep__ok { position: absolute; top: 4px; left: 4px; z-index: 1; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #1d7a4c; box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.9); }
+.ro-ep__ok svg { width: 10px; height: 10px; fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ro-ep__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgb(17 18 20 / 0.45); }
+.ro-ep__bar i { display: block; height: 100%; background: #4cc38a; }
+.ro-ep.is-s .ro-ep__bar i { background: #1d7a4c; }
+.ro-ep__play { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(17 18 20 / 0.3); opacity: 0; transition: opacity 160ms; }
+.ro-ep__play svg { width: 1.1rem; height: 1.1rem; padding: 0.4rem 0.35rem 0.4rem 0.45rem; box-sizing: content-box; border-radius: 50%; background: rgb(17 18 20 / 0.55); fill: #fff; }
+.ro-ep__num { position: absolute; right: 5px; bottom: 6px; font-size: 0.72rem; line-height: 1; color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / 0.7); opacity: 0; transition: opacity 160ms; }
+.ro-ep:hover img, .ro-ep:focus-visible img { transform: scale(1.06); filter: none; }
+.ro-ep:hover .ro-ep__play, .ro-ep:focus-visible .ro-ep__play, .ro-ep:hover .ro-ep__num, .ro-ep:focus-visible .ro-ep__num { opacity: 1; }
+.ro-ep:focus-visible, .ro-ep.is-current { outline: 2px solid var(--ink); outline-offset: 2px; }
+.ro-ep.is-x { cursor: default; background: none; box-shadow: inset 0 0 0 1px var(--hair-strong); }
+
+/* Task view: one card per entry, in order of success on the task. */
+.ro-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 1.5rem; margin-bottom: 1.25rem; }
+.ro-controls .seg { margin-bottom: 0; }
+.ro-layout-pick { display: flex; align-items: center; gap: 0.4rem; }
+.ro-pick--inline { display: flex; align-items: center; gap: 0.6rem; }
+.ro-pick--inline select { height: 2.3rem; }
+.ro-step {
+  width: 2.3rem; height: 2.3rem; padding: 0; border: 1px solid var(--hair-strong); border-radius: 50%;
+  background: #fff; font: inherit; font-size: 1.25rem; line-height: 1; color: var(--ink); cursor: pointer;
+}
+.ro-step:hover { background: var(--tint); }
+.ro-step { display: grid; place-items: center; }
+.ro-step svg { width: 0.85rem; height: 0.85rem; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.ro-grid--task { display: grid; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); gap: 1.5rem 1rem; }
+
+/* Clip card: the last frame until hovered or opened. */
+.ro-card { margin: 0; min-width: 0; }
+.ro-clip {
+  position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; overflow: hidden;
+  border-radius: var(--r-md); background: #0d0e10; cursor: zoom-in; box-shadow: var(--shadow-plate);
+}
+.ro-clip img, .ro-clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ro-clip video { opacity: 0; transition: opacity 0.2s; }
+.ro-clip.is-playing video { opacity: 1; }
+.ro-clip:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.ro-badge {
+  position: absolute; left: 0.45rem; top: 0.45rem; z-index: 1; padding: 0.1rem 0.5rem; border-radius: 99px;
+  font-size: 0.8rem; line-height: 1.45; color: #fff; background: rgba(14, 15, 17, 0.66);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.ro-badge--success { background: #1d7a4c; }
+.ro-card figcaption { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.55rem; font-size: 1.02rem; }
+.ro-card figcaption .method-mark { width: 1.3rem; height: 1.3rem; }
+.ro-card figcaption a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); text-decoration: none; }
+.ro-card figcaption a:hover { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+/* The success rate after the policy name. */
+.ro-card figcaption > span[title] { margin-left: auto; font-size: 1.3rem; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink); }
+
+.ro-note { margin: 0 0 1rem; font-size: 0.95rem; color: var(--text-muted); }
+.ro-empty { padding: 2rem 0; color: var(--text-muted); }
+
+/* Lightbox: the site's dialog with 4:3 clips. */
+.ro-box { width: min(56rem, calc(100vw - 2rem), calc((100vh - 10rem) * 4 / 3)); }
+.ro-box .lightbox__media { aspect-ratio: 4 / 3; }
+.ro-box.is-demo { width: min(72rem, calc(100vw - 2rem), calc((100vh - 10rem) * 16 / 9)); }
+.ro-box.is-demo .lightbox__media { aspect-ratio: 16 / 9; }
+.ro-box.is-demo .lightbox__nav { display: none; }
+html.ro-open { overflow: hidden; }
+
+@media (max-width: 760px) {
+  .ro-head { align-items: stretch; }
+  .ro-side { width: 100%; justify-content: space-between; }
+  .ro-pick { flex: 1; }
+  .ro-pick select, .ro-task-pick select { max-width: none; width: 100%; }
+  .ro-demo { width: 9.5rem; flex: none; }
+  .ro-body[data-view='policy'] { grid-template-columns: minmax(0, 1fr); }
+  .ro-tasks { display: none; }
+  .ro-task-pick { display: grid; }
+  .ro-panel__head h2 { font-size: 1.45rem; }
+  .ro-grid--policy { gap: 0.6rem 0.45rem; }
+  .ro-col { flex-direction: column; gap: 0.1rem; font-size: 0.7rem; }
+  .ro-col span { font-size: 1.2rem; }
+  .ro-grid--task { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 0.6rem; }
+  .ro-badge { left: 0.3rem; top: 0.3rem; padding: 0.05rem 0.4rem; font-size: 0.7rem; }
+  .ro-card figcaption { font-size: 0.95rem; gap: 0.35rem; }
+  .ro-card figcaption > span[title] { font-size: 1.1rem; }
+  .ro-controls .seg__btn { padding: 0 0.7rem; white-space: nowrap; }
+  .ro-controls .seg__btn span { display: none; }
+  .ro-eps__cells { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .ro-eps__tabs .seg__btn { padding: 0 0.75rem; white-space: nowrap; }
+  .ro-eps__tabs .seg__btn span { display: none; }
+}

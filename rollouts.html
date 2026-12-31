@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rollouts · GrimoArena</title>
+  <meta name="description" content="Evaluation videos of every GrimoArena leaderboard policy on the 24 tasks.">
+  <meta property="og:title" content="GrimoArena Rollouts">
+  <meta property="og:description" content="Evaluation videos of each policy on the 24 household tasks.">
+  <meta property="og:image" content="assets/img/ice-canyon.webp">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261228home">
+
+  <link rel="preload" as="font" type="font/woff" href="assets/fonts/et-book-roman.woff" crossorigin>
+  <link rel="preload" as="font" type="font/woff" href="assets/fonts/et-book-bold.woff" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261230nav">
+  <link rel="stylesheet" href="assets/css/smooth.css?v=20261230tools">
+  <link rel="stylesheet" href="assets/css/rollouts.css?v=20261230dtasks">
+  <script>(function (d) {
+    d.classList.replace('no-js', 'js');
+    if (/[?&]draft\b/.test(location.search)) d.classList.add('show-todo');
+  })(document.documentElement);</script>
+  <script src="assets/js/main.js?v=20261230gd" defer></script>
+  <script src="assets/data/task_instructions.js?v=20261214e" defer></script>
+  <script src="assets/js/rollouts.js?v=20261230dp" defer></script>
+</head>
+<body id="top">
+<!-- ───────────────────────────── Navigation ───────────────────────────── -->
+<nav class="topnav" aria-label="Primary">
+  <div class="topnav__inner">
+    <a class="topnav__brand" href="index.html" aria-label="Sharpa · GrimoArena home">
+      <img src="assets/img/sharpa.svg" width="122" height="24" alt="Sharpa">
+    </a>
+    <button class="topnav__menu" type="button" aria-expanded="false" aria-label="Menu" aria-controls="nav-links"><span></span><span></span></button>
+    <ul class="topnav__links" id="nav-links">
+      <li><a href="index.html#abstract">Overview</a></li>
+      <li><a href="index.html#tasks">Tasks</a></li>
+      <li><a href="index.html#robot">Robot</a></li>
+      <li><a href="index.html#environment">Scene</a></li>
+      <li><a href="index.html#tactile">Tactile</a></li>
+      <li><a href="tutorial.html">Tutorial</a></li>
+      <li><a href="leaderboard.html" class="is-active" aria-current="true">Leaderboard</a></li>
+    </ul>
+    <ul class="topnav__tools" aria-label="Resources">
+      <li><a href="#" data-soon title="Report, coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg><span>Report</span></a></li>
+      <li><a href="https://github.com/sharpa-robotics/GrimoArena" target="_blank" rel="noopener" title="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg><span>Code</span></a></li>
+      <li><a href="https://huggingface.co/datasets/Sharpa-Robotics/GrimoArena" target="_blank" rel="noopener" title="Dataset on Hugging Face"><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="3.8" rx="5.5" ry="2.2"/><path d="M2.5 3.8v8.4c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2V3.8M2.5 8c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2"/></svg><span>Data</span></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<!-- ───────────────────────────── Rollouts ─────────────────────────────
+     Sampled evaluation videos of the leaderboard entries (assets/data/rollouts.json, tools/build_rollouts.py). -->
+<section class="section lb-page ro" id="ro">
+  <div class="container">
+    <div class="ro-top">
+      <a href="leaderboard.html#results">← Leaderboard</a>
+    </div>
+    <header class="ro-head">
+      <div class="ro-head__text">
+        <p class="ro-kicker" id="ro-kicker">Rollouts</p>
+        <h1 class="ro-title" id="ro-title">Rollouts</h1>
+        <p class="ro-meta" id="ro-meta"></p>
+      </div>
+      <div class="ro-tools">
+        <div class="ro-side" id="ro-side"></div>
+      </div>
+    </header>
+    <p class="ro-note">B, C and D show two of their 50 layouts. The other lightings and scenes are held out.</p>
+    <div class="ro-body" id="ro-body"><p class="ro-empty">Loading…</p></div>
+    <noscript><p class="note">Turn on JavaScript to watch the rollouts.</p></noscript>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a class="footer__logo" href="https://www.sharpa.com/" target="_blank" rel="noopener">
+      <img src="assets/img/sharpa.svg" alt="Sharpa" width="122" height="24"></a>
+    <p class="footer__note">© 2026 Sharpa Robotics</p>
+    <a class="footer__top" href="#top">Back to top <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+</footer>
+
+<!-- ───────────────────────────── Lightbox ───────────────────────────── -->
+<dialog class="lightbox ro-box" id="ro-box" aria-labelledby="ro-box-title">
+  <div class="lightbox__frame">
+    <header class="lightbox__head">
+      <p class="lightbox__id" id="ro-box-id"></p>
+      <h3 class="lightbox__title" id="ro-box-title"></h3>
+      <p class="lightbox__cat" id="ro-box-cat"></p>
+      <button class="lightbox__close" type="button" aria-label="Close" data-close>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+    </header>
+    <div class="lightbox__media">
+      <video id="ro-box-video" controls playsinline loop preload="metadata"></video>
+      <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous video" data-step="-1">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next video" data-step="1">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+    </div>
+    <p class="lightbox__foot" id="ro-box-foot"></p>
+  </div>
+</dialog>
+
+</body>
+</html>

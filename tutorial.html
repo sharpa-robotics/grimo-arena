@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutorial · GrimoArena</title>
+  <meta name="description" content="GrimoArena tutorial: set up, preview the tasks, replay the dataset, create a policy, evaluate it and build new scenes and tasks, with a coding agent and the repository's skills.">
+  <meta property="og:title" content="GrimoArena Tutorial">
+  <meta property="og:description" content="Drive GrimoArena with a coding agent: what to ask, which skill answers, and the commands it runs.">
+  <meta property="og:image" content="assets/poster/hero/room_start.jpg">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261228home">
+
+  <link rel="preload" as="font" type="font/woff" href="assets/fonts/et-book-roman.woff" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261230nav">
+  <link rel="stylesheet" href="assets/css/smooth.css?v=20261230tools">
+  <link rel="stylesheet" href="assets/css/tutorial.css?v=20261230nav">
+  <script>(function (d) {
+    d.classList.replace('no-js', 'js');
+    if (/[?&]draft\b/.test(location.search)) d.classList.add('show-todo');
+  })(document.documentElement);</script>
+  <script src="assets/js/main.js?v=20261230gd" defer></script>
+  <script src="assets/js/tutorial.js?v=20261228bench" defer></script>
+</head>
+<body id="top">
+
+<!-- ───────────────────────────── Navigation ───────────────────────────── -->
+<nav class="topnav" aria-label="Primary">
+  <div class="topnav__inner">
+    <a class="topnav__brand" href="index.html" aria-label="Sharpa · GrimoArena home">
+      <img src="assets/img/sharpa.svg" width="122" height="24" alt="Sharpa">
+    </a>
+    <button class="topnav__menu" type="button" aria-expanded="false" aria-label="Menu" aria-controls="nav-links"><span></span><span></span></button>
+    <ul class="topnav__links" id="nav-links">
+      <li><a href="index.html#abstract">Overview</a></li>
+      <li><a href="index.html#tasks">Tasks</a></li>
+      <li><a href="index.html#robot">Robot</a></li>
+      <li><a href="index.html#environment">Scene</a></li>
+      <li><a href="index.html#tactile">Tactile</a></li>
+      <li><a href="tutorial.html" class="is-active" aria-current="page">Tutorial</a></li>
+      <li><a href="leaderboard.html">Leaderboard</a></li>
+    </ul>
+    <ul class="topnav__tools" aria-label="Resources">
+      <li><a href="#" data-soon title="Report, coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg><span>Report</span></a></li>
+      <li><a href="https://github.com/sharpa-robotics/GrimoArena" target="_blank" rel="noopener" title="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg><span>Code</span></a></li>
+      <li><a href="https://huggingface.co/datasets/Sharpa-Robotics/GrimoArena" target="_blank" rel="noopener" title="Dataset on Hugging Face"><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="3.8" rx="5.5" ry="2.2"/><path d="M2.5 3.8v8.4c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2V3.8M2.5 8c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2"/></svg><span>Data</span></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="tut" data-method="agent">
+
+<!-- ───────────────────────────── Hero ───────────────────────────── -->
+<header class="tut-hero container">
+  <div class="tut-hero__copy">
+    <a class="tut-hero__eyebrow" href="index.html">GrimoArena</a>
+    <h1>Tutorial</h1>
+    <p class="tut-hero__lead">
+      Start Claude Code or Codex in the repository, type <code>/</code> (<code>$</code> in Codex), a skill's name and what you want.
+      Each chapter shows one skill, its prompt and the result.
+    </p>
+    <ol class="tut-flow" aria-label="How a request is handled">
+      <li><b>Prompt</b><span>/skill + what you want</span></li>
+      <li><b>Skill</b><span>runs its steps</span></li>
+      <li><b>Simulation</b><span>GrimoArena in Isaac Sim</span></li>
+      <li><b>Result</b><span>a window, video or report</span></li>
+    </ol>
+  </div>
+  <figure class="tut-hero__media tut-frame">
+    <video data-auto muted loop playsinline preload="none" poster="assets/poster/hero/quicksilver.jpg"
+           src="assets/video/hero/quicksilver.mp4" aria-label="D01 working through several Grimo tasks in the simulated home"></video>
+  </figure>
+</header>
+
+<!-- ───────────────────────────── Chapter cards ───────────────────────────── -->
+<section class="tut-map container" aria-label="Chapters">
+  <div class="tut-map__group">
+  <p class="tut-map__label"><b>Use the benchmark</b><span>01–06 · from setup to scores</span></p>
+  <ol class="tut-map__grid">
+    <li><a href="#setup">
+      <span class="tut-map__media tut-map__media--term" aria-hidden="true">
+        <span class="tut-mini-term"><i>$</i> git clone · claude<br><i>›</i> /setup-arena<br><b>✓</b> uv sync<br><b>✓</b> diagnostics</span>
+      </span>
+      <span class="tut-map__num">01</span><span class="tut-map__title">Set up</span><code>setup-arena</code>
+    </a></li>
+    <li><a href="#simulator">
+      <span class="tut-map__media tut-map__media--term" aria-hidden="true">
+        <span class="tut-mini-term">preview · teleop<br>agent · eval<br><i>↓</i> D01 simulator<br><b>cpu | gpu · ovrtx</b></span>
+      </span>
+      <span class="tut-map__num">02</span><span class="tut-map__title">The simulator interface</span><code>--physics · --viz</code>
+    </a></li>
+    <li><a href="#preview">
+      <span class="tut-map__media"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/preview_window_poster.jpg" src="assets/tutorial/preview_window.mp4"></video></span>
+      <span class="tut-map__num">03</span><span class="tut-map__title">Preview the tasks</span><code>preview-d01-tasks</code>
+    </a></li>
+    <li><a href="#replay">
+      <span class="tut-map__media"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/episode_T17.jpg?v=2" src="assets/tutorial/episode_T17.mp4?v=2"></video></span>
+      <span class="tut-map__num">04</span><span class="tut-map__title">Inspect the dataset</span><code>visualize-d01-recording</code>
+    </a></li>
+    <li><a href="#train">
+      <span class="tut-map__media"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/touchwam_T21.jpg" src="assets/tutorial/touchwam_T21.mp4"></video></span>
+      <span class="tut-map__num">05</span><span class="tut-map__title">Create a policy</span><code>explore-d01-agent-policy</code><code>train-d01-policy</code>
+    </a></li>
+    <li><a href="#evaluate">
+      <span class="tut-map__media"><video data-auto muted loop playsinline preload="none" poster="assets/poster/hero/parallel_rooms.jpg" src="assets/video/hero/parallel_rooms.mp4"></video></span>
+      <span class="tut-map__num">06</span><span class="tut-map__title">Evaluate</span><code>evaluate-d01-agent-policy</code><code>evaluate-d01-rua</code><code>evaluate-d01-policy</code>
+    </a></li>
+  </ol>
+  </div>
+  <div class="tut-map__group tut-map__group--ext">
+  <p class="tut-map__label"><b>Extend it</b><span>07–08 · for developers</span></p>
+  <ol class="tut-map__grid" start="7">
+    <li><a href="#build">
+      <span class="tut-map__media"><img src="assets/tutorial/pantry_sim_wide.jpg" alt="" loading="lazy"></span>
+      <span class="tut-map__num">07</span><span class="tut-map__title">Build new scenes and tasks</span><code>real2sim-reconstruction</code>
+    </a></li>
+    <li><a href="#trajectories">
+      <span class="tut-map__media"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/traj_mug5.jpg" src="assets/tutorial/traj_mug5.mp4"></video></span>
+      <span class="tut-map__num">08</span><span class="tut-map__title">Agentic data generation</span><code>agentic-trajectory-gen</code>
+    </a></li>
+  </ol>
+  </div>
+</section>
+
+<nav class="tut-bar" aria-label="Tutorial chapters">
+  <ol class="container">
+    <li><a href="#setup"><i>01</i>Set up</a></li>
+    <li><a href="#simulator"><i>02</i>Simulator</a></li>
+    <li><a href="#preview"><i>03</i>Preview</a></li>
+    <li><a href="#replay"><i>04</i>Dataset</a></li>
+    <li><a href="#train"><i>05</i>Policy</a></li>
+    <li><a href="#evaluate"><i>06</i>Evaluate</a></li>
+    <li class="tut-bar__sep" aria-hidden="true">Extend</li>
+    <li><a href="#build"><i>07</i>Scene customization</a></li>
+    <li><a href="#trajectories"><i>08</i>Agentic data generation</a></li>
+    <li class="tut-bar__end"><a href="#skills">All skills</a></li>
+  </ol>
+</nav>
+
+<!-- ───────────────────────────── 01 Set up ───────────────────────────── -->
+<section class="tut-ch container" id="setup">
+  <header class="tut-ch__head">
+    <span class="tut-ch__num">01</span>
+    <div>
+      <h2>Set up</h2>
+      <p class="tut-ch__goal">Get the skills and install the simulator.</p>
+    </div>
+  </header>
+
+  <h3 class="tut-step"><i>1</i>Get the skills</h3>
+  <div class="tut-ch__body">
+    <figure class="tut-ch__media">
+      <div class="tut-term" role="img" aria-label="Cloning the repository, starting Claude Code in it and typing a slash to list the skills">
+        <div class="tut-term__bar"><i></i><i></i><i></i><span>terminal</span></div>
+        <ol class="tut-term__lines tut-term__lines--short">
+          <li><span>$</span><code>git clone https://github.com/sharpa-robotics/GrimoArena.git grimo-arena &amp;&amp; cd grimo-arena</code></li>
+          <li><span>$</span><code>claude</code><em>or: codex</em></li>
+          <li class="is-you"><span>›</span> /</li>
+          <li class="tut-term__menu"><span></span><b>/setup-arena</b><em>Sets up and checks a runnable checkout</em></li>
+          <li class="tut-term__menu"><span></span><b>/preview-d01-tasks</b><em>Opens a task with D01 and a live task page</em></li>
+          <li class="tut-term__menu"><span></span><b>/train-d01-policy</b><em>Trains a zoo model and serves it</em></li>
+          <li class="tut-term__menu"><span></span><b>/evaluate-d01-policy</b><em>Scores a policy the way the leaderboard does</em></li>
+          <li class="tut-term__menu"><span></span><b>…</b><em>every skill in <code>skills/</code></em></li>
+        </ol>
+      </div>
+      <figcaption><b>Clone, start the agent, type <code>/</code></b> (<code>$</code> in Codex).</figcaption>
+    </figure>
+
+    <div class="tut-ch__side">
+      <article class="tut-skill">
+        <header class="tut-skill__head">
+          <p class="tut-skill__kicker">Before the first skill</p>
+          <h3 class="tut-skill__name">Get the skills</h3>
+          <p class="tut-skill__what">Nothing to install: the skills are in the repository.</p>
+        </header>
+        <ol class="tut-skill__steps">
+          <li><b>Clone the repository.</b> The skills are in <code>skills/</code></li>
+          <li><b>Start <code>claude</code> or <code>codex</code></b> in its folder</li>
+          <li><b>Type <code>/</code></b> to list them (<code>$</code> in Codex)</li>
+        </ol>
+        <p class="tut-skill__also"><code>git pull</code> updates them.</p>
+      </article>
+    </div>
+  </div>
+
+  <h3 class="tut-step"><i>2</i>Install and check the simulator</h3>
+  <div class="tut-ch__body">
+    <figure class="tut-ch__media">
+      <div class="tut-term" role="img" aria-label="An agent session running the setup-arena skill">
+        <div class="tut-term__bar"><i></i><i></i><i></i><span>grimo-arena — claude</span></div>
+        <ol class="tut-term__lines">
+          <li class="is-you"><span>›</span> <em class="tut-term__slash">/setup-arena</em> Set up GrimoArena and verify the simulator.</li>
+          <li class="is-skill"><span>◆</span> Using skill <b>setup-arena</b></li>
+          <li><span>✓</span> Runtime: native <code>uv</code> environment in <code>.venv</code></li>
+          <li><span>✓</span> <code>git submodule update --init --recursive</code></li>
+          <li><span>✓</span> <code>git lfs pull</code> <em>robot and room assets</em></li>
+          <li><span>✓</span> <code>uv sync --locked --extra dev</code></li>
+          <li><span>✓</span> Isaac Sim EULA accepted for this shell</li>
+          <li><span>✓</span> <code>python -m sharpa_d01.diagnostics</code></li>
+          <li class="is-out">{"simulation_cuda_compile": true}</li>
+          <li class="is-done"><span>●</span> Ready. Next: /preview-d01-tasks Open T10 for manual testing.</li>
+        </ol>
+      </div>
+    </figure>
+
+    <div class="tut-ch__side">
+      <article class="tut-skill">
+        <header class="tut-skill__head">
+          <p class="tut-skill__kicker">Skill</p>
+          <h3 class="tut-skill__name"><code>setup-arena</code></h3>
+          <p class="tut-skill__what">Installs the simulator and checks that it runs on your GPU.</p>
+        </header>
+        <div class="tut-ask tut-skill__prompt">
+          <p class="tut-ask__label">Prompt</p>
+          <blockquote><span class="tut-slash">/setup-arena</span> Set up GrimoArena and verify the simulator.</blockquote>
+        </div>
+        <details class="tut-skill__more">
+          <summary>What it does</summary>
+          <ol class="tut-skill__steps">
+            <li>Picks the native <code>uv</code> environment, or Docker when you need isolation or cuRobo</li>
+            <li>Fetches the submodules and the Git LFS assets, then syncs <code>.venv</code> from the lock file</li>
+            <li>Runs the import and CUDA checks, and stops at the first one that fails</li>
+          </ol>
+        </details>
+        <p class="tut-skill__out"><b>You get</b> A simulator that runs on your GPU.</p>
+      </article>
+      <dl class="tut-spec">
+        <div><dt>System</dt><dd>Ubuntu 22.04, x86_64</dd></div>
+        <div><dt>GPU</dt><dd>NVIDIA RTX</dd></div>
+        <div><dt>Memory</dt><dd>about 10 GB per simulator window</dd></div>
+        <div><dt>Tools</dt><dd>uv, Git LFS</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <details class="tut-run">
+    <summary>Run it yourself</summary>
+    <pre><code>git clone https://github.com/sharpa-robotics/GrimoArena.git grimo-arena &amp;&amp; cd grimo-arena
+git submodule update --init --recursive
+git lfs pull
+uv sync --locked --extra dev
+export OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y
+.venv/bin/python -m sharpa_d01.diagnostics
+
+<span class="c"># or the Docker container (mounts ~/datasets, ~/models and ~/eval; add -c for cuRobo)</span>
+./docker/run_docker.sh</code></pre>
+  </details>
+</section>
+
+<!-- ───────────────────────────── 02 Simulator ───────────────────────────── -->
+<section class="tut-ch container" id="simulator">
+  <header class="tut-ch__head">
+    <span class="tut-ch__num">02</span>
+    <div>
+      <h2>The simulator interface</h2>
+      <p class="tut-ch__goal">A unified simulator interface. Pick the scene, physics and renderer.</p>
+    </div>
+  </header>
+
+  <div class="tut-iface" aria-label="What runs on the simulator interface, and the simulation you choose">
+    <ul class="tut-iface__uses">
+      <li class="is-tool"><i>Tool</i><b>Task preview</b><a class="tut-iface__num" href="#preview">03</a><span>Test a task interactively</span></li>
+      <li><b>Teleoperation</b><a class="tut-iface__num" href="#replay">04</a><span>Record demonstrations</span></li>
+      <li><b>Agent exploration</b><a class="tut-iface__num" href="#train" data-method="agent">05</a><span>Write and test a program</span>
+        <dl class="tut-iface__kinds">
+          <div><dt><a href="#train" data-method="agent">RUA</a></dt><dd>Code-RUA</dd></div>
+        </dl>
+      </li>
+      <li><b>Policy evaluation</b><a class="tut-iface__num" href="#evaluate">06</a><span>Unified evaluation protocol</span>
+        <dl class="tut-iface__kinds">
+          <div><dt><a href="#evaluate" data-method="il">IL</a></dt><dd>VLA · WAM</dd></div>
+          <div><dt><a href="#evaluate" data-method="agent">RUA</a></dt><dd>Code-RUA · Direct-RUA</dd></div>
+        </dl>
+      </li>
+      <li><b>Agentic data generation</b><a class="tut-iface__num" href="#trajectories">08</a><span>Automated data engine</span></li>
+    </ul>
+    <div class="tut-iface__core" data-track="mobile_tactile">
+      <p class="tut-iface__title"><b>D01 simulator interface</b><span>every step at 30 Hz</span></p>
+      <div class="tut-track" role="group" aria-label="Track">
+        <span>Track</span>
+        <button type="button" data-track="core" aria-pressed="false">core</button>
+        <button type="button" data-track="mobile" aria-pressed="false">mobile</button>
+        <button type="button" data-track="mobile_tactile" aria-pressed="true">mobile_tactile</button>
+        <button type="button" data-track="mobile_stereo" aria-pressed="false">mobile_stereo</button>
+        <button type="button" data-track="mobile_stereo_tactile" aria-pressed="false">mobile_stereo_tactile</button>
+      </div>
+      <div class="tut-iface__io">
+        <div class="tut-iface__obs">
+          <p class="tut-iface__dir">Observation</p>
+          <dl>
+            <div><dt>Cameras</dt><dd><span class="is-mono">head 640×480 (left eye)</span><span class="is-stereo">head 640×480 stereo pair + calibration</span>, 2 wrists 480×480, RGB</dd></div>
+            <div><dt>Joints</dt><dd>66 positions in rad: arms 2×7 · hands 2×22 · torso 8</dd></div>
+            <div class="is-base"><dt>Base</dt><dd><span class="is-on">velocity v<sub>x</sub>, v<sub>y</sub>, ω<sub>z</sub></span><span class="is-off">—</span></dd></div>
+            <div class="is-tactile"><dt>Tactile</dt><dd><span class="is-on">10 fingertips: 3D force, deform map</span><span class="is-off">—</span></dd></div>
+            <div><dt>Task</dt><dd>instruction</dd></div>
+          </dl>
+        </div>
+        <div class="tut-iface__act">
+          <p class="tut-iface__dir">Action</p>
+          <dl>
+            <div><dt>Joints</dt><dd>66 position targets</dd></div>
+            <div class="is-base"><dt>Base</dt><dd><span class="is-on">velocity command v<sub>x</sub>, v<sub>y</sub>, ω<sub>z</sub></span><span class="is-off">—</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <div class="tut-iface__rail tut-iface__rail--one" aria-hidden="true"><i></i></div>
+    <div class="tut-iface__sim">
+      <p class="tut-iface__title"><b>Simulation</b><span>flexible and composable</span></p>
+      <ul class="tut-iface__opts">
+        <li><b>Scene and task</b><span class="tut-iface__chips"><em>24 Grimo tasks</em><em>your own scene</em></span><code>--scene_config</code></li>
+        <li><b>Physics</b><span class="tut-iface__chips"><em>CPU · Newton MuJoCo</em><em>GPU · Newton MuJoCo Warp</em></span><code>--physics cpu | gpu</code></li>
+        <li><b>Rendering</b><span class="tut-iface__chips"><em>OVRTX Full</em><em>OVRTX Performance</em><em>headless</em></span><code>--viz ovrtx | none</code></li>
+        <li><b>Sensors</b><span class="tut-iface__chips"><em>head + wrist cameras</em><em>tactile fingertips</em></span><code>--enable_cameras · --enable_tactile</code></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────── 03 Preview ───────────────────────────── -->
+<section class="tut-ch container" id="preview">
+  <header class="tut-ch__head">
+    <span class="tut-ch__num">03</span>
+    <div>
+      <h2>Preview the tasks</h2>
+      <p class="tut-ch__goal">Test any task interactively, with live success checks.</p>
+    </div>
+  </header>
+
+
+  <div class="tut-ch__body">
+    <figure class="tut-ch__media">
+      <div class="tut-wall" id="task-wall" aria-label="Choose a task"></div>
+      <figcaption><b>Pick a task</b> to update the prompt.</figcaption>
+    </figure>
+
+    <div class="tut-ch__side">
+      <article class="tut-skill">
+        <header class="tut-skill__head">
+          <p class="tut-skill__kicker">Skill</p>
+          <h3 class="tut-skill__name"><code>preview-d01-tasks</code></h3>
+          <p class="tut-skill__what">Opens a task with D01 and a live task page.</p>
+        </header>
+        <div class="tut-ask tut-skill__prompt">
+          <p class="tut-ask__label">Prompt</p>
+          <blockquote><span class="tut-slash">/preview-d01-tasks</span> <span id="preview-ask">Open T10 for manual testing.</span></blockquote>
+        </div>
+        <details class="tut-skill__more">
+          <summary>What it does</summary>
+          <ol class="tut-skill__steps">
+            <li>Opens a simulator window with D01 in the task's room</li>
+            <li>Serves the task page at <code>127.0.0.1:8790</code>: stages, randomization and a 3D D01 to drive joint by joint</li>
+            <li>Ticks off each stage live while you play, with no time limit</li>
+          </ol>
+        </details>
+        <p class="tut-skill__out"><b>You get</b> A simulator window, and the task page in your browser.</p>
+      </article>
+    </div>
+  </div>
+
+  <details class="tut-run">
+    <summary>Run it yourself</summary>
+    <pre><code>.venv/bin/python -m sharpa_d01.preview.task_preview --scene <span id="preview-scene">T10_plate_to_rack.json</span>
+<span class="c"># open http://127.0.0.1:8790, or /?lang=zh for Chinese
+# your own scene: --scene_config path/to/scene.json</span></code></pre>
+  </details>
+
+
+  <h3 class="tut-sub">The panel in the simulator window</h3>
+  <div class="tut-panel">
+    <figure class="tut-panel__shot">
+      <img src="assets/tutorial/preview_panel.webp" alt="The panel at the top left of the simulator window, with numbered parts" loading="lazy">
+    </figure>
+    <ol class="tut-panel__list">
+      <li><i>1</i><div><b>Sim frequency</b><p>Control steps per second, against the 30 Hz target. Lower means slower than real time.</p></div></li>
+      <li><i>2</i><div><b>Mouse and keys</b>
+        <dl class="tut-keys">
+          <dt>Left · right drag · wheel</dt><dd>orbit · pan · zoom, <kbd>R</kbd> resets the view</dd>
+          <dt><kbd>Ctrl</kbd> + right drag</dt><dd>pulls the object under the cursor</dd>
+          <dt><kbd>Backspace</kbd></dt><dd>starts again from a new random draw</dd>
+          <dt><kbd>C</kbd> · <kbd>H</kbd></dt><dd>colliders · hide the panel</dd>
+        </dl></div></li>
+      <li><i>3</i><div><b>Physics: CPU or GPU</b><p><b>CPU</b> (default) is steadiest for manual control; <b>GPU</b> matches training and evaluation.</p></div></li>
+      <li><i>4</i><div><b>Rendering: Full or Performance</b><p><b>Full</b> to judge materials, <b>Performance</b> to keep up. <kbd>Q</kbd> switches.</p></div></li>
+      <li><i>5</i><div><b>Open web panel</b><p>Opens the task page in your browser.</p></div></li>
+      <li><i>6</i><div><b>Success criteria</b><p>The stages of the task, turning green as you pass them.</p></div></li>
+    </ol>
+  </div>
+
+
+  <div class="tut-gallery tut-gallery--2 tut-gallery--keys">
+    <figure>
+      <div class="tut-frame"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/preview_window_poster.jpg" src="assets/tutorial/preview_window.mp4"></video></div>
+      <figcaption><b>The window</b></figcaption>
+    </figure>
+    <figure>
+      <div class="tut-frame"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/preview_pull.jpg" src="assets/tutorial/preview_pull.mp4"></video></div>
+      <figcaption><b><kbd>Ctrl</kbd> + right drag</b> pulls an object</figcaption>
+    </figure>
+    <figure>
+      <div class="tut-frame"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/preview_redraw.jpg" src="assets/tutorial/preview_redraw.mp4"></video></div>
+      <figcaption><b><kbd>Backspace</kbd></b> draws a new layout</figcaption>
+    </figure>
+    <figure>
+      <div class="tut-frame"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/colliders.jpg?v=2" src="assets/tutorial/colliders.mp4?v=2"></video></div>
+      <figcaption><b><kbd>C</kbd></b> shows colliders</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ───────────────────────────── 04 Replay ───────────────────────────── -->
+<section class="tut-ch container" id="replay">
+  <header class="tut-ch__head">
+    <span class="tut-ch__num">04</span>
+    <div>
+      <h2>Inspect the dataset</h2>
+      <p class="tut-ch__goal">Inspect the dataset in rerun.</p>
+    </div>
+  </header>
+
+  <div class="tut-ch__body">
+    <figure class="tut-ch__media">
+      <div class="tut-frame tut-frame--dark"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/rerun_dataset.jpg" src="assets/tutorial/rerun_dataset.mp4"></video></div>
+    </figure>
+    <div class="tut-ch__side">
+      <article class="tut-skill">
+        <header class="tut-skill__head">
+          <p class="tut-skill__kicker">Skill</p>
+          <h3 class="tut-skill__name"><code>visualize-d01-recording</code></h3>
+          <p class="tut-skill__what">Opens a recording in rerun.</p>
+        </header>
+        <div class="tut-ask tut-skill__prompt">
+          <p class="tut-ask__label">Prompt</p>
+          <blockquote><span class="tut-slash">/visualize-d01-recording</span> Visualize <span class="tut-ph">&lt;episode&gt;</span> in rerun: motion, actions and fingertip forces.</blockquote>
+        </div>
+        <details class="tut-skill__more">
+          <summary>What it does</summary>
+          <ol class="tut-skill__steps">
+            <li>Converts the <code>recording.hdf5</code> of an episode into a rerun file</li>
+            <li>Lays out D01 and the objects in 3D, joint states and actions, tactile signals, and the cameras when the file has them</li>
+            <li>Opens the rerun viewer on your desktop</li>
+          </ol>
+        </details>
+        <p class="tut-skill__out"><b>You get</b> A rerun window, every signal on one timeline.</p>
+      </article>
+    </div>
+  </div>
+  <div class="tut-gallery tut-gallery--2 tut-gallery--rerun">
+    <figure>
+      <div class="tut-frame"><img src="assets/tutorial/rerun_overview.jpg" width="1480" height="813" loading="lazy"
+           alt="Rerun overview tab with cameras, action and state gaps per body part, fingertip forces and base velocity"></div>
+      <figcaption><b>Overview tab</b></figcaption>
+    </figure>
+    <figure>
+      <div class="tut-frame"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/rerun_tactile.jpg" src="assets/tutorial/rerun_tactile.mp4"></video></div>
+      <figcaption><b>Tactile tab</b></figcaption>
+    </figure>
+  </div>
+
+  <details class="tut-run">
+    <summary>Run it yourself</summary>
+    <pre><code><span class="c"># one episode of T10 (280 MB); without --include, the whole dataset (878 GB)</span>
+uvx hf download Sharpa-Robotics/GrimoArena --repo-type dataset \
+  --include <span class="s">"T10_*/2026-12-02_15-31-08-7c41caf1/*"</span> --local-dir ~/grimo_data
+EPISODE=$(ls -d ~/grimo_data/T10_*/*/ | head -n 1)
+.venv/bin/python -I skills/user/visualize-d01-recording/scripts/h5_to_rerun.py "$EPISODE" /tmp/episode.rrd
+.venv/bin/rerun --memory-limit 8GB --bind 127.0.0.1 /tmp/episode.rrd</code></pre>
+  </details>
+
+  <details class="tut-more">
+    <summary>How the dataset was collected</summary>
+    <div class="tut-more__body">
+    <ol class="tut-chain" aria-label="How the dataset was collected">
+      <li class="tut-chain__io"><b>Operator</b><span>VR headset and data gloves</span></li>
+      <li class="tut-chain__io"><b>Teleoperation</b><span>drives D01 through whole-body control</span></li>
+      <li class="tut-chain__io"><b>Episode</b><span>joints, actions, objects, tactile; no images yet</span></li>
+      <li class="tut-chain__io"><b>Replay</b><span>runs the actions again with the final controller gains; kept if the task succeeds</span></li>
+      <li class="tut-chain__io"><b>Re-render</b><span>renders all four cameras from the replay into <code>recording.hdf5</code></span></li>
+    </ol>
+      <p class="tut-chain__note">The dataset ships already rendered.</p>
+
+      <figure class="tut-devices">
+        <img src="assets/tutorial/teleop_devices.jpg" width="1656" height="634" loading="lazy" alt="Meta Quest 3 headset, Quest controllers and a Sharpa AE01 glove; one controller is mounted on each glove">
+        <figcaption><b>Teleoperation devices.</b> Operators wear a Meta Quest 3 headset and two <a href="https://www.sharpa.com/pages/ae01" target="_blank" rel="noopener">Sharpa AE01 gloves</a>, each with a Quest controller mounted on its back, and drive the base with a keyboard.</figcaption>
+      </figure>
+
+    </div>
+  </details>
+</section>
+
+<!-- ───────────────────────────── 05 Train ───────────────────────────── -->
+<section class="tut-ch container" id="train">
+  <header class="tut-ch__head">
+    <span class="tut-ch__num">05</span>
+    <div>
+      <h2>Create a policy</h2>
+      <p class="tut-ch__goal tut-for-agent">Code-RUA outputs a program; Direct-RUA outputs direct actions.</p>
+      <p class="tut-ch__goal tut-for-il">Train a zoo model, or bring your own.</p>
+      <div class="tut-method" role="group" aria-label="Method">
+        <span class="tut-method__label">Method</span>
+        <div class="tut-method__opts">
+          <button type="button" data-method="agent" aria-pressed="true"><b>Robot-use agents</b><span>Code-RUA · Direct-RUA</span></button>
+          <button type="button" data-method="il" aria-pressed="false"><b>Imitation learning</b><span>WAM · VLA</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="tut-for-agent">
+  <h3 class="tut-sub tut-sub--first">Two kinds of RUA</h3>
+  <div class="tut-methods tut-methods--kinds">
+    <article class="tut-methods__card">
+      <header><b>Code-RUA</b></header>
+      <p class="tut-methods__flow" aria-label="The model outputs a program, which is frozen and then drives D01"><span>model</span><i aria-hidden="true"></i><strong><svg class="tut-frozen" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12V2M9.8 3.9 12 6.1l2.2-2.2" transform="rotate(0 12 12)"/><path d="M12 12V2M9.8 3.9 12 6.1l2.2-2.2" transform="rotate(60 12 12)"/><path d="M12 12V2M9.8 3.9 12 6.1l2.2-2.2" transform="rotate(120 12 12)"/><path d="M12 12V2M9.8 3.9 12 6.1l2.2-2.2" transform="rotate(180 12 12)"/><path d="M12 12V2M9.8 3.9 12 6.1l2.2-2.2" transform="rotate(240 12 12)"/><path d="M12 12V2M9.8 3.9 12 6.1l2.2-2.2" transform="rotate(300 12 12)"/></svg>program</strong><i aria-hidden="true"></i><span>D01</span></p>
+      <p class="tut-methods__note">Written before the episode, then runs with no model calls.</p>
+      <dl class="tut-spec">
+        <div><dt>Methods</dt><dd>RAX · ASPIRE</dd></div>
+      </dl>
+    </article>
+    <article class="tut-methods__card">
+      <header><b>Direct-RUA</b></header>
+      <p class="tut-methods__flow" aria-label="The model outputs direct actions that drive D01"><span>model</span><i aria-hidden="true"></i><strong>direct actions</strong><i aria-hidden="true"></i><span>D01</span></p>
+      <p class="tut-methods__note">Sent during the episode, chunk by chunk.</p>
+      <dl class="tut-spec">
+        <div><dt>Model</dt><dd>GPT-6.3 Astra, zero-shot</dd></div>
+      </dl>
+    </article>
+  </div>
+
+  <h3 class="tut-step">Code-RUA: explore and freeze</h3>
+  <ol class="tut-chain" aria-label="How the agent skills connect">
+    <li class="tut-chain__io"><b>Task</b><span>no demos needed</span></li>
+    <li class="tut-chain__skill"><i>Step 1</i><code>explore-d01-agent-policy</code><span>RAX or ASPIRE writes and tests programs</span></li>
+    <li class="tut-chain__io"><b>Frozen program</b><span>one Python file and its SHA-256</span></li>
+    <li class="tut-chain__next"><i>Next</i><code>evaluate-d01-agent-policy</code><span>closed-loop evaluation in chapter 06</span></li>
+  </ol>
+  <div class="tut-ch__body">
+    <figure class="tut-ch__media">
+      <div class="tut-server tut-server--agent" role="img" aria-label="The agent writes a program, runs it on development layouts in the simulator, reads back what the robot saw and whether it passed, and revises it; when the budget is spent, one program is frozen">
+        <p class="tut-server__iface">One loop, two methods</p>
+        <div class="tut-server__end tut-server__end--policy"><b>Coding agent</b><span>RAX or ASPIRE, driving a model</span></div>
+        <div class="tut-server__wire">
+          <span class="tut-server__out"><b>program</b><i aria-hidden="true"></i><em>observations in, actions out</em></span>
+          <span class="tut-server__back"><b>results</b><i aria-hidden="true"></i><em>images, pass or fail</em></span>
+        </div>
+        <div class="tut-server__end tut-server__end--sim"><b>Simulator</b><span>development layouts only</span></div>
+        <p class="tut-server__freeze"><b>Budget spent</b><span><code>controller.py</code> or <code>code.py</code></span></p>
+      </div>
+      <figcaption><b>Exploration is the agent's training.</b> No ground truth, no evaluation layouts.</figcaption>
+    </figure>
+
+    <div class="tut-ch__side">
+      <article class="tut-skill">
+        <header class="tut-skill__head">
+          <p class="tut-skill__kicker">Skill</p>
+          <h3 class="tut-skill__name"><code>explore-d01-agent-policy</code></h3>
+          <p class="tut-skill__what">RAX or ASPIRE explores one task within a budget and freezes a program.</p>
+        </header>
+        <div class="tut-ask tut-skill__prompt">
+          <p class="tut-ask__label">Prompt</p>
+          <blockquote><span class="tut-slash">/explore-d01-agent-policy</span> Explore T21 with ASPIRE for six accounted hours and stop at freeze.</blockquote>
+        </div>
+        <details class="tut-skill__more">
+          <summary>What it does</summary>
+          <ol class="tut-skill__steps">
+            <li>Checks the GPU host and builds the agent environment, with FastStereo, SAM3 and cuRobo for stereo input</li>
+            <li>Runs the method on development layouts until the budget is spent: RAX tries and rehearses, ASPIRE fixes and evolves</li>
+            <li>Checks the chosen program against its SHA-256 and reports the budget used</li>
+          </ol>
+        </details>
+        <p class="tut-skill__out"><b>You get</b> A frozen program, ready to evaluate.</p>
+      </article>
+    </div>
+  </div>
+
+  <details class="tut-run">
+    <summary>Run it yourself (RAX on T21, six hours)</summary>
+    <pre><code><span class="c"># once on the GPU host: the environment RAX and ASPIRE share; PROJECT is its project folder</span>
+.venv/bin/python -m sharpa_bench.launch env rax
+
+<span class="c"># on the machine signed in to Codex (ACCOUNT is that sign-in); every path is on the GPU host</span>
+python -m sharpa_bench.launch explore rax --task T21 --track mobile_stereo \
+  --execution-host $GPU_HOST --remote-arena $ARENA --remote-env $PROJECT \
+  --remote-root $RUN_ROOT --version example --run-id rax-t21-01 \
+  --budget-hours 6 --accounted-budget --token-source $ACCOUNT --model $MODEL \
+  --rounds 200 --explore-only
+
+<span class="c"># ASPIRE: explore aspire, a new --run-id, and --rounds 8 --generations 5 --parallel-per-gpu 4</span>
+<span class="c"># cuRobo motion tools (mobile_stereo only): add --enable-curobo</span>
+<span class="c"># interrupted: make sure the old run has stopped, then repeat the same command with --resume</span></code></pre>
+  </details>
+
+  <details class="tut-more">
+    <summary>How Code-RUAs work</summary>
+    <div class="tut-more__body">
+  <div class="tut-methods">
+    <article class="tut-methods__card">
+      <header><b>RAX</b><span>tests interactively, then writes a controller</span></header>
+      <ol class="tut-methods__steps">
+        <li><b>Interactive episodes</b><span>looks, reads the joints, tries a few actions</span></li>
+        <li><b>Register</b><span>writes a controller</span></li>
+        <li><b>Rehearse</b><span>tests it on a fresh layout</span></li>
+        <li><b>Submit</b><span>hands over one that passes</span></li>
+      </ol>
+      <dl class="tut-spec">
+        <div><dt>Budget</dt><dd><code>--rounds</code>: episodes and rehearsals</dd></div>
+        <div><dt>Freezes</dt><dd><code>controller.py</code></dd></div>
+      </dl>
+    </article>
+    <article class="tut-methods__card">
+      <header><b>ASPIRE</b><span>probes and fixes, then evolves candidates</span></header>
+      <ol class="tut-methods__steps">
+        <li><b>Probe</b><span>short programs that measure</span></li>
+        <li><b>Fix Loop</b><span>write, run, fix</span></li>
+        <li><b>EvoSearch</b><span>2–8 candidates × up to 5 generations</span></li>
+        <li><b>Select</b><span>best development pass rate</span></li>
+      </ol>
+      <dl class="tut-spec">
+        <div><dt>Budget</dt><dd><code>--rounds</code> candidates, <code>--generations</code></dd></div>
+        <div><dt>Freezes</dt><dd><code>code.py</code></dd></div>
+      </dl>
+    </article>
+  </div>
+
+  <h3 class="tut-sub">Tools a Code-RUA can call</h3>
+      <div class="tut-table">
+        <table>
+          <thead><tr><th>Tool</th><th>Gives</th></tr></thead>
+          <tbody>
+            <tr><td>FastStereo</td><td>depth from the head stereo pair</td></tr>
+            <tr><td>SAM3</td><td>object masks from a text prompt</td></tr>
+            <tr><td>cuRobo</td><td>forward kinematics, IK, motion plans, collision checks</td></tr>
+          </tbody>
+        </table>
+      </div>
+  <p class="tut-fine">Same joints, actions and scoring as a trained policy. No ground truth.</p>
+    </div>
+  </details>
+
+  <h3 class="tut-step">Direct-RUA: zero-shot here</h3>
+  <p class="tut-step__lead">We use GPT-6.3 Astra without fine-tuning, so Direct-RUA goes straight to <a href="#evaluate" data-method="agent">evaluation in chapter 06</a>.</p>
+  </div>
+
+  <div class="tut-for-il">
+  <ol class="tut-chain" aria-label="How the training skills connect">
+    <li class="tut-chain__io"><b>Episodes</b><span>the dataset from chapter 04</span></li>
+    <li class="tut-chain__skill"><i>Step 1</i><code>train-d01-policy</code><span>trains a zoo model and starts its policy server</span></li>
+    <li class="tut-chain__io"><b>Policy server</b><span>the trained model, ready to query</span></li>
+    <li class="tut-chain__skill"><i>Step 2</i><code>visualize-d01-policy-vs-gt</code><span>plays recordings through it and shows the drift</span></li>
+    <li class="tut-chain__next"><i>Next</i><code>evaluate-d01-policy</code><span>closed-loop evaluation in chapter 06</span></li>
+  </ol>
+  <h3 class="tut-step">Train and serve</h3>
+  <div class="tut-ch__body">
+    <figure class="tut-ch__media">
+      <div class="tut-server tut-server--two" role="img" aria-label="Training reads the recorded episodes with no simulator; once served, the simulator or a check tool sends the same observations and gets action chunks back">
+        <p class="tut-server__iface">One interface for every policy</p>
+        <div class="tut-server__end tut-server__end--data"><b>Recorded episodes</b><span>from chapter 04</span></div>
+        <div class="tut-server__wire tut-server__wire--train">
+          <span class="tut-server__out tut-server__train"><b>training</b><i aria-hidden="true"></i><em>no simulator: observations and the recorded action chunks</em></span>
+        </div>
+        <div class="tut-server__end tut-server__end--policy"><b>Policy</b><span>trained offline, then served; any of</span>
+          <ul class="tut-server__models">
+            <li>ACT</li><li>Diffusion Policy</li><li>π0</li><li>π0.5</li><li>GR00T N1.7</li><li>DM0.5</li><li>LingBot-VLA</li><li>MolmoAct2</li><li>FTP-1</li><li>FastWAM</li><li>Phoenix</li><li>TouchWAM</li><li>OpenWAM</li><li>InternW0-Δ</li><li class="is-yours">your model</li>
+          </ul>
+        </div>
+        <div class="tut-server__wire tut-server__wire--serve">
+          <span class="tut-server__out"><b>observations</b><i aria-hidden="true"></i><em>cameras, joint states, tactile</em></span>
+          <span class="tut-server__back"><b>actions</b><i aria-hidden="true"></i><em>a chunk of joint targets</em></span>
+        </div>
+        <div class="tut-server__end tut-server__end--sim"><b>Simulator</b><span>or a check tool, once served</span></div>
+      </div>
+      <figcaption><b>One interface</b> in training and in use.</figcaption>
+    </figure>
+
+    <div class="tut-ch__side">
+      <article class="tut-skill">
+        <header class="tut-skill__head">
+          <p class="tut-skill__kicker">Skill</p>
+          <h3 class="tut-skill__name"><code>train-d01-policy</code></h3>
+          <p class="tut-skill__what">Trains a zoo model and serves it.</p>
+        </header>
+        <div class="tut-ask tut-skill__prompt">
+          <p class="tut-ask__label">Prompt</p>
+          <blockquote><span class="tut-slash">/train-d01-policy</span> Train π0 with ~/grimo_data and serve the 20k-step checkpoint.</blockquote>
+        </div>
+        <details class="tut-skill__more">
+          <summary>What it does</summary>
+          <ol class="tut-skill__steps">
+            <li>Writes the train/validation split and builds the model's own environment</li>
+            <li>Runs a short smoke test, then the full training</li>
+            <li>Starts the policy server and measures the action error on the validation episodes</li>
+          </ol>
+        </details>
+        <p class="tut-skill__out"><b>You get</b> Checkpoints and a running policy server.</p>
+      </article>
+    </div>
+  </div>
+
+  <details class="tut-run">
+    <summary>Run it yourself: train π0 on one 8-GPU machine</summary>
+    <pre><code><span class="c"># set these two: the dataset (878 GB) and the π0 base weights</span>
+DATA=~/grimo_data
+PRETRAINED=~/sharpa_bench/pretrained/pi0_base_pytorch
+uvx hf download Sharpa-Robotics/GrimoArena --repo-type dataset --local-dir "$DATA"
+
+<span class="c"># split once, with the instruction of each task from its scene file</span>
+mkdir -p manifests
+PYTHONPATH=. .venv/bin/python -m sharpa_policy_protocol.dataset \
+  --root "$DATA" --instruction <span class="s">"Do the task."</span> --scene_dir projects/grimo/scenes \
+  --val_fraction 0.1 --seed 0 --out manifests/grimo.json
+
+<span class="c"># build the π0 environment, check the whole chain on two episodes, then train in the background</span>
+.venv/bin/python -m sharpa_bench.launch env pi0 &amp;&amp; \
+.venv/bin/python -m sharpa_bench.launch smoke pi0 --track core --manifest manifests/grimo.json \
+  --pretrained "$PRETRAINED" &amp;&amp; \
+.venv/bin/python -m sharpa_bench.launch train pi0 --track core --manifest manifests/grimo.json --gpus 8 \
+  --pretrained "$PRETRAINED" --detach
+.venv/bin/python -m sharpa_bench.launch status pi0</code></pre>
+  </details>
+  <details class="tut-run">
+    <summary>After step 20000: serve it and check it</summary>
+    <pre><code><span class="c"># the newest run, and the environment it was trained in</span>
+RUN=$(ls -d "${SHARPA_BENCH_ROOT:-$HOME/sharpa_bench}"/runs/pi0/*_core | tail -n 1)
+ENV_DIR=$(.venv/bin/python -c 'import json, sys; print(json.load(open(sys.argv[1]))["env_dir"])' "$RUN/run.json")
+
+<span class="c"># serve step 20000 in the background, and leave it running for chapter 06</span>
+PYTHONPATH="$RUN/source" "$ENV_DIR/project/.venv/bin/python" -m sharpa_policy_zoo.pi0.policy_model \
+  --run_dir "$RUN/train" --step 20000 --port 8000 &amp;
+
+<span class="c"># action error on the validation episodes, once the server is ready</span>
+.venv/bin/python -m sharpa_bench.offline_eval --embodiment sharpa_d01 \
+  --manifest "$RUN/manifest.json" --track core --port 8000 --out "$RUN/offline_eval_step20000.json"</code></pre>
+  </details>
+
+  <h3 class="tut-sub">The model zoo</h3>
+  <ul class="tut-zoo">
+    <li class="is-il"><b>ACT</b><span>IL</span></li>
+    <li class="is-il"><b>Diffusion Policy</b><span>IL</span></li>
+    <li><b>π0</b><span>VLA</span></li>
+    <li><b>π0.5</b><span>VLA</span></li>
+    <li><b>GR00T N1.7</b><span>VLA</span></li>
+    <li><b>DM0.5</b><span>VLA</span></li>
+    <li><b>LingBot-VLA</b><span>VLA</span></li>
+    <li><b>MolmoAct2</b><span>VLA</span></li>
+    <li><b>FTP-1</b><span>VLA</span></li>
+    <li class="is-wam"><b>FastWAM</b><span>WAM</span></li>
+    <li class="is-wam"><b>Phoenix</b><span>WAM</span></li>
+    <li class="is-wam"><b>TouchWAM</b><span>WAM</span></li>
+    <li class="is-wam"><b>OpenWAM</b><span>WAM</span></li>
+    <li class="is-wam"><b>InternW0-Δ</b><span>WAM</span></li>
+    <li class="is-check"><b>Replay</b><span>check</span><em>plays a recording back</em></li>
+  </ul>
+
+  <div class="tut-byo">
+      <h3 class="tut-sub">Bring your own model</h3>
+      <p class="tut-fine">Subclass <code>PolicyModel</code> and write <code>reset</code>, <code>update_obs</code> and <code>get_action</code>, or ask the agent to wrap your model.</p>
+      <details class="tut-run">
+        <summary>my_policy.py</summary>
+        <pre><code><span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> sharpa_policy_protocol.frames <span class="k">import</span> action_frames_from_matrix, obs_state_vector
+<span class="k">from</span> sharpa_policy_protocol.model <span class="k">import</span> PolicyModel
+<span class="k">from</span> sharpa_policy_protocol.server <span class="k">import</span> PolicyServer
+
+
+<span class="k">class</span> MyPolicy(PolicyModel):
+    name = <span class="s">"my_policy"</span>
+    supported_tracks = (<span class="s">"core"</span>,)
+    obs_history = <span class="k">False</span>  <span class="c"># only the latest frame is needed</span>
+
+    @property
+    <span class="k">def</span> action_horizon(self):
+        <span class="k">return</span> 25  <span class="c"># actions per chunk at 30 Hz</span>
+
+    <span class="k">def</span> configure(self):
+        self.latest = [<span class="k">None</span>] * self.num_envs
+
+    <span class="k">def</span> reset(self, env_ids):
+        <span class="k">for</span> i <span class="k">in</span> env_ids:
+            self.latest[i] = <span class="k">None</span>
+
+    <span class="k">def</span> update_obs(self, frames):
+        <span class="k">for</span> frame <span class="k">in</span> frames:  <span class="c"># frame["instruction"], frame["vision"], frame["state"]</span>
+            self.latest[frame[<span class="s">"env_idx"</span>]] = frame
+
+    <span class="k">def</span> get_action(self, env_ids):
+        chunks = []
+        <span class="k">for</span> i <span class="k">in</span> env_ids:
+            state = obs_state_vector(self.latest[i], self.interface, self.embodiment)
+            actions = np.repeat(state[<span class="k">None</span>], self.action_horizon, axis=0)  <span class="c"># ← your model here</span>
+            chunks.append(action_frames_from_matrix(actions, self.interface, self.embodiment))
+        <span class="k">return</span> chunks
+
+
+PolicyServer(MyPolicy(), port=8000).serve_forever()</code></pre>
+      </details>
+  </div>
+  <details class="tut-more">
+    <summary>Check it against the recordings</summary>
+    <div class="tut-more__body">
+    <div class="tut-ch__body tut-ch__body--flip">
+      <figure class="tut-ch__media">
+        <div class="tut-plate">
+          <svg class="tut-chunks" viewBox="0 0 640 300" role="img" aria-label="Sketch of one joint: the recording, and the policy restarting from it at every chunk and drifting inside each chunk">
+            <g class="tut-chunks__bounds"><line x1="48.0" y1="34" x2="48.0" y2="262"/><line x1="190.0" y1="34" x2="190.0" y2="262"/><line x1="332.0" y1="34" x2="332.0" y2="262"/><line x1="474.0" y1="34" x2="474.0" y2="262"/><line x1="616.0" y1="34" x2="616.0" y2="262"/></g>
+            <g class="tut-chunks__labels"><text x="119.0" y="26" text-anchor="middle">chunk 1</text><text x="261.0" y="26" text-anchor="middle">chunk 2</text><text x="403.0" y="26" text-anchor="middle">chunk 3</text><text x="545.0" y="26" text-anchor="middle">chunk 4</text></g>
+            <path class="tut-chunks__rec" d="M48.0,122.1 L50.8,119.6 L53.7,117.1 L56.5,114.6 L59.4,112.2 L62.2,109.9 L65.0,107.6 L67.9,105.3 L70.7,103.2 L73.6,101.1 L76.4,99.1 L79.2,97.1 L82.1,95.3 L84.9,93.5 L87.8,91.9 L90.6,90.3 L93.4,88.9 L96.3,87.5 L99.1,86.3 L102.0,85.2 L104.8,84.2 L107.6,83.3 L110.5,82.6 L113.3,81.9 L116.2,81.4 L119.0,81.0 L121.8,80.8 L124.7,80.6 L127.5,80.6 L130.4,80.6 L133.2,80.8 L136.0,81.1 L138.9,81.5 L141.7,82.0 L144.6,82.6 L147.4,83.3 L150.2,84.1 L153.1,85.0 L155.9,85.9 L158.8,86.9 L161.6,88.0 L164.4,89.2 L167.3,90.4 L170.1,91.6 L173.0,92.9 L175.8,94.3 L178.6,95.6 L181.5,97.0 L184.3,98.5 L187.2,99.9 L190.0,101.3 L192.8,102.8 L195.7,104.2 L198.5,105.6 L201.4,107.0 L204.2,108.4 L207.0,109.8 L209.9,111.1 L212.7,112.4 L215.6,113.7 L218.4,115.0 L221.2,116.1 L224.1,117.3 L226.9,118.4 L229.8,119.4 L232.6,120.4 L235.4,121.4 L238.3,122.3 L241.1,123.1 L244.0,123.9 L246.8,124.7 L249.6,125.4 L252.5,126.0 L255.3,126.6 L258.2,127.2 L261.0,127.7 L263.8,128.2 L266.7,128.6 L269.5,129.0 L272.4,129.4 L275.2,129.8 L278.0,130.1 L280.9,130.4 L283.7,130.7 L286.6,131.0 L289.4,131.3 L292.2,131.6 L295.1,131.9 L297.9,132.3 L300.8,132.6 L303.6,133.0 L306.4,133.4 L309.3,133.8 L312.1,134.2 L315.0,134.8 L317.8,135.3 L320.6,135.9 L323.5,136.6 L326.3,137.3 L329.2,138.0 L332.0,138.9 L334.8,139.8 L337.7,140.8 L340.5,141.8 L343.4,142.9 L346.2,144.1 L349.0,145.3 L351.9,146.7 L354.7,148.1 L357.6,149.6 L360.4,151.1 L363.2,152.7 L366.1,154.4 L368.9,156.2 L371.8,158.0 L374.6,159.9 L377.4,161.9 L380.3,163.9 L383.1,165.9 L386.0,168.0 L388.8,170.1 L391.6,172.3 L394.5,174.5 L397.3,176.7 L400.2,178.9 L403.0,181.2 L405.8,183.5 L408.7,185.7 L411.5,188.0 L414.4,190.2 L417.2,192.4 L420.0,194.6 L422.9,196.7 L425.7,198.8 L428.6,200.9 L431.4,202.9 L434.2,204.8 L437.1,206.7 L439.9,208.5 L442.8,210.2 L445.6,211.9 L448.4,213.4 L451.3,214.9 L454.1,216.2 L457.0,217.5 L459.8,218.6 L462.6,219.7 L465.5,220.6 L468.3,221.4 L471.2,222.0 L474.0,222.6 L476.8,223.0 L479.7,223.3 L482.5,223.5 L485.4,223.6 L488.2,223.5 L491.0,223.3 L493.9,223.0 L496.7,222.6 L499.6,222.1 L502.4,221.4 L505.2,220.6 L508.1,219.7 L510.9,218.8 L513.8,217.7 L516.6,216.5 L519.4,215.2 L522.3,213.9 L525.1,212.4 L528.0,210.9 L530.8,209.3 L533.6,207.7 L536.5,206.0 L539.3,204.2 L542.2,202.5 L545.0,200.6 L547.8,198.8 L550.7,196.9 L553.5,195.0 L556.4,193.1 L559.2,191.2 L562.0,189.2 L564.9,187.3 L567.7,185.4 L570.6,183.6 L573.4,181.7 L576.2,179.9 L579.1,178.1 L581.9,176.4 L584.8,174.6 L587.6,173.0 L590.4,171.4 L593.3,169.8 L596.1,168.3 L599.0,166.9 L601.8,165.5 L604.6,164.2 L607.5,162.9 L610.3,161.7 L613.2,160.6 L616.0,159.5"/>
+            <g class="tut-chunks__policy"><path d="M48.0,122.1 L51.5,119.0 L55.1,116.1 L58.6,113.2 L62.2,110.5 L65.8,108.0 L69.3,105.5 L72.8,103.2 L76.4,101.0 L80.0,99.0 L83.5,97.2 L87.1,95.6 L90.6,94.1 L94.2,92.8 L97.7,91.7 L101.2,90.9 L104.8,90.2 L108.3,89.7 L111.9,89.5 L115.5,89.4 L119.0,89.6 L122.5,90.0 L126.1,90.6 L129.6,91.3 L133.2,92.3 L136.8,93.5 L140.3,94.8 L143.9,96.3 L147.4,98.0 L150.9,99.9 L154.5,101.8 L158.1,104.0 L161.6,106.2 L165.1,108.6 L168.7,111.0 L172.2,113.6 L175.8,116.2 L179.3,118.9 L182.9,121.7 L186.4,124.5 L190.0,127.3"/><path d="M190.0,101.3 L193.5,103.1 L197.1,104.8 L200.7,106.4 L204.2,108.0 L207.8,109.5 L211.3,110.9 L214.8,112.3 L218.4,113.6 L222.0,114.8 L225.5,115.9 L229.0,116.9 L232.6,117.8 L236.2,118.7 L239.7,119.4 L243.2,120.0 L246.8,120.5 L250.3,121.0 L253.9,121.3 L257.5,121.6 L261.0,121.8 L264.5,121.9 L268.1,121.9 L271.6,121.9 L275.2,121.8 L278.8,121.7 L282.3,121.5 L285.9,121.4 L289.4,121.2 L293.0,120.9 L296.5,120.7 L300.0,120.5 L303.6,120.4 L307.1,120.2 L310.7,120.1 L314.2,120.1 L317.8,120.1 L321.4,120.2 L324.9,120.3 L328.4,120.6 L332.0,120.9"/><path d="M332.0,138.9 L335.6,140.1 L339.1,141.5 L342.7,143.2 L346.2,144.9 L349.8,146.9 L353.3,149.0 L356.8,151.3 L360.4,153.7 L363.9,156.3 L367.5,159.0 L371.1,161.9 L374.6,164.9 L378.2,168.0 L381.7,171.2 L385.2,174.5 L388.8,178.0 L392.3,181.5 L395.9,185.1 L399.4,188.7 L403.0,192.4 L406.6,196.1 L410.1,199.9 L413.7,203.7 L417.2,207.4 L420.8,211.1 L424.3,214.9 L427.8,218.5 L431.4,222.1 L434.9,225.6 L438.5,229.1 L442.1,232.4 L445.6,235.7 L449.2,238.8 L452.7,241.8 L456.2,244.6 L459.8,247.3 L463.3,249.9 L466.9,252.3 L470.4,254.5 L474.0,256.6"/><path d="M474.0,222.6 L477.6,223.1 L481.1,223.3 L484.7,223.2 L488.2,223.0 L491.8,222.5 L495.3,221.8 L498.8,220.8 L502.4,219.7 L505.9,218.4 L509.5,216.9 L513.0,215.2 L516.6,213.3 L520.2,211.2 L523.7,209.1 L527.2,206.7 L530.8,204.3 L534.3,201.7 L537.9,199.0 L541.5,196.2 L545.0,193.4 L548.5,190.5 L552.1,187.5 L555.7,184.5 L559.2,181.4 L562.8,178.4 L566.3,175.3 L569.9,172.3 L573.4,169.3 L577.0,166.3 L580.5,163.3 L584.0,160.4 L587.6,157.6 L591.1,154.8 L594.7,152.1 L598.2,149.5 L601.8,146.9 L605.4,144.4 L608.9,142.0 L612.5,139.7 L616.0,137.5"/></g>
+            <g class="tut-chunks__start"><circle cx="48.0" cy="122.1" r="4"/><circle cx="190.0" cy="101.3" r="4"/><circle cx="332.0" cy="138.9" r="4"/><circle cx="474.0" cy="222.6" r="4"/></g>
+            <line class="tut-chunks__gap" x1="469.7" y1="221.7" x2="469.7" y2="254.1"/>
+            <text class="tut-chunks__note" x="480" y="246">drift</text>
+            <g class="tut-chunks__legend" transform="translate(48 288)">
+              <line x1="0" y1="-4" x2="22" y2="-4" class="tut-chunks__rec"/><text x="30" y="0">recording</text>
+              <line x1="130" y1="-4" x2="152" y2="-4" class="tut-chunks__pol"/><text x="160" y="0">policy, chunk by chunk</text>
+              <circle cx="338" cy="-4" r="4" class="tut-chunks__dot"/><text x="348" y="0">restarts from the recorded frame</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption><b>Each chunk restarts from the recording.</b> A growing gap is drift; a jump is a rough chunk switch.</figcaption>
+      </figure>
+      <div class="tut-ch__side">
+        <article class="tut-skill">
+          <header class="tut-skill__head">
+            <p class="tut-skill__kicker">Skill</p>
+            <h3 class="tut-skill__name"><code>visualize-d01-policy-vs-gt</code></h3>
+            <p class="tut-skill__what">Plays the policy's chunks against a recording in rerun.</p>
+          </header>
+          <div class="tut-ask tut-skill__prompt">
+            <p class="tut-ask__label">Prompt</p>
+            <blockquote><span class="tut-slash">/visualize-d01-policy-vs-gt</span> Run π0 open loop on episode 12 of T04 and show where it drifts from the recording.</blockquote>
+          </div>
+          <details class="tut-skill__more">
+            <summary>What it does</summary>
+            <ol class="tut-skill__steps">
+              <li>Sends the recorded frames to the policy server and collects its action chunks</li>
+              <li>Joins the chunks into one trajectory</li>
+              <li>Plays it in 3D beside the recording, with each joint's curve and error</li>
+            </ol>
+          </details>
+          <p class="tut-skill__out"><b>You get</b> A rerun window with the policy as the robot and the recording as a blue ghost.</p>
+        </article>
+      </div>
+    </div>
+    </div>
+  </details>
+  </div>
+</section>
+
+<!-- ───────────────────────────── 06 Evaluate ───────────────────────────── -->
+<section class="tut-ch container" id="evaluate">
+  <header class="tut-ch__head">
+    <span class="tut-ch__num">06</span>
+    <div>
+      <h2>Evaluate</h2>
+      <p class="tut-ch__goal tut-for-agent">Score a Code-RUA program or a Direct-RUA model on 50 layouts per condition.</p>
+      <p class="tut-ch__goal tut-for-il">Score your policy on 50 layouts per condition.</p>
+      <div class="tut-method" role="group" aria-label="Method">
+        <span class="tut-method__label">Method</span>
+        <div class="tut-method__opts">
+          <button type="button" data-method="agent" aria-pressed="true"><b>Robot-use agents</b><span>Code-RUA · Direct-RUA</span></button>
+          <button type="button" data-method="il" aria-pressed="false"><b>Imitation learning</b><span>WAM · VLA</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="tut-for-agent">
+  <h3 class="tut-step tut-step--first">Code-RUA: score the frozen program</h3>
+  <div class="tut-ch__body tut-ch__body--flip">
+    <figure class="tut-ch__media">
+      <div class="tut-server tut-server--serve" role="img" aria-label="Arena's evaluator sends observations to the method's policy server, which runs the frozen program and sends back joint actions, on Grimo24 conditions A, B and C">
+        <p class="tut-server__iface">The same evaluator as a trained policy</p>
+        <div class="tut-server__end tut-server__end--sim"><b>Arena evaluator</b></div>
+        <div class="tut-server__wire">
+          <span class="tut-server__out"><b>observations</b><i aria-hidden="true"></i><em>cameras, joints</em></span>
+          <span class="tut-server__back"><b>actions</b><i aria-hidden="true"></i><em>joint targets</em></span>
+        </div>
+        <div class="tut-server__end tut-server__end--policy"><b>Policy server</b><span>runs the frozen program</span>
+          <ul class="tut-server__models"><li><code>controller.py</code> RAX</li><li><code>code.py</code> ASPIRE</li></ul>
+        </div>
+        <p class="tut-server__rule">SHA-256 checked · no model calls · no reruns</p>
+      </div>
+    </figure>
+
+    <div class="tut-ch__side">
+      <article class="tut-skill">
+        <header class="tut-skill__head">
+          <p class="tut-skill__kicker">Skill</p>
+          <h3 class="tut-skill__name"><code>evaluate-d01-agent-policy</code></h3>
+          <p class="tut-skill__what">Scores a frozen program on 150 layouts.</p>
+        </header>
+        <div class="tut-ask tut-skill__prompt">
+          <p class="tut-ask__label">Prompt</p>
+          <blockquote><span class="tut-slash">/evaluate-d01-agent-policy</span> Evaluate the frozen T21 RAX program in <span class="tut-ph">&lt;artifact folder&gt;</span> on all 150 A/B/C layouts and report stage scores.</blockquote>
+        </div>
+        <details class="tut-skill__more">
+          <summary>What it does</summary>
+          <ol class="tut-skill__steps">
+            <li>Checks the program's task, method and SHA-256; the program is never changed</li>
+            <li>Serves it through the method's policy server and runs conditions A, B and C, 50 layouts each, with no model calls</li>
+            <li>Writes the report: successes, success rate and stage score per condition, and timeouts</li>
+          </ol>
+        </details>
+        <p class="tut-skill__out"><b>You get</b> Success rate and stage score per condition. <a href="#eval-results">Example ↓</a></p>
+      </article>
+    </div>
+  </div>
+
+  <h3 class="tut-step">Direct-RUA: run the model live</h3>
+  <div class="tut-ch__body tut-ch__body--flip">
+    <figure class="tut-ch__media">
+      <div class="tut-server tut-server--serve" role="img" aria-label="Arena's evaluator sends observations to the Direct-RUA policy server, where GPT-6.3 Astra returns an action chunk each time">
+        <p class="tut-server__iface">The same evaluator, with a model in the loop</p>
+        <div class="tut-server__end tut-server__end--sim"><b>Arena evaluator</b></div>
+        <div class="tut-server__wire">
+          <span class="tut-server__out"><b>observations</b><i aria-hidden="true"></i><em>cameras, joints, calibration</em></span>
+          <span class="tut-server__back"><b>action chunks</b><i aria-hidden="true"></i><em>1–20 steps each</em></span>
+        </div>
+        <div class="tut-server__end tut-server__end--policy"><b>Policy server</b><span>asks the model each chunk</span>
+          <ul class="tut-server__models"><li>GPT-6.3 Astra</li></ul>
+        </div>
+        <p class="tut-server__rule">one environment at a time · a new conversation per layout</p>
+      </div>
+    </figure>
+
+    <div class="tut-ch__side">
+      <article class="tut-skill">
+        <header class="tut-skill__head">
+          <p class="tut-skill__kicker">Skill</p>
+          <h3 class="tut-skill__name"><code>evaluate-d01-rua</code></h3>
+          <p class="tut-skill__what">Runs GPT-6.3 Astra live on the evaluation layouts.</p>
+        </header>
+        <div class="tut-ask tut-skill__prompt">
+          <p class="tut-ask__label">Prompt</p>
+          <blockquote><span class="tut-slash">/evaluate-d01-rua</span> Evaluate Direct-RUA on all 24 tasks under condition A, 3 layouts each.</blockquote>
+        </div>
+        <details class="tut-skill__more">
+          <summary>What it does</summary>
+          <ol class="tut-skill__steps">
+            <li>Plans one run per task, condition and layout, without GPU or model calls</li>
+            <li>Runs each episode with a fresh conversation, up to 1 hour including model calls</li>
+            <li>Pauses the simulation while the model thinks, unless you ask for real time</li>
+          </ol>
+        </details>
+        <p class="tut-skill__out"><b>You get</b> Success rate and stage score per condition.</p>
+      </article>
+    </div>
+  </div>
+  <details class="tut-run">
+    <summary>Run it yourself</summary>
+    <pre><code><span class="c"># plan the 72 episodes, without GPU, account or model calls</span>
+.venv/bin/python -m sharpa_policy_zoo.rua.evaluate --conditions A --layouts 3 \
+  --dry-run --out outputs/rua-plan
+
+<span class="c"># one episode, then all 72</span>
+.venv/bin/python -m sharpa_policy_zoo.rua.evaluate --tasks T21 --conditions A --layouts 1 --out outputs/rua-t21
+.venv/bin/python -m sharpa_policy_zoo.rua.evaluate --conditions A --layouts 3 --out outputs/rua-eval</code></pre>
+  </details>
+  </div>
+
+  <div class="tut-for-il">
+  <div class="tut-ch__body tut-ch__body--flip">
+    <figure class="tut-ch__media">
+      <div class="tut-frame"><video data-auto muted loop playsinline preload="none" poster="assets/poster/hero/parallel_rooms.jpg" src="assets/video/hero/parallel_rooms.mp4"></video></div>
+      <figcaption><b>Parallel episodes,</b> one room copy each.</figcaption>
+    </figure>
+
+    <div class="tut-ch__side">
+      <article class="tut-skill">
+        <header class="tut-skill__head">
+          <p class="tut-skill__kicker">Skill</p>
+          <h3 class="tut-skill__name"><code>evaluate-d01-policy</code></h3>
+          <p class="tut-skill__what">Scores a policy server in closed loop, as on the leaderboard.</p>
+        </header>
+        <div class="tut-ask tut-skill__prompt">
+          <p class="tut-ask__label">Prompt</p>
+          <blockquote><span class="tut-slash">/evaluate-d01-policy</span> Evaluate the served π0 on grimo24_v1, conditions A, B and C, and write the report.</blockquote>
+        </div>
+        <details class="tut-skill__more">
+          <summary>What it does</summary>
+          <ol class="tut-skill__steps">
+            <li>Writes the experiment: 50 fixed layouts × 24 tasks per condition, the same for every policy</li>
+            <li>Runs the episodes; each ends at success or at 1.5 × the task's longest recording</li>
+            <li>Writes the report: success rate and stage score per task, category and condition, with 95% intervals</li>
+          </ol>
+        </details>
+        <p class="tut-skill__out"><b>You get</b> Success rate and stage score per condition, category and task, plus videos. <a href="#eval-results">Example ↓</a></p>
+        <p class="tut-skill__also">Dry run first: <code>/evaluate-d01-policy Evaluate the replay policy on T10, two episodes.</code></p>
+      </article>
+    </div>
+  </div>
+  </div>
+
+  <figure class="tut-wide">
+    <div class="tut-frame"><img src="assets/tutorial/conditions.jpg?v=20261225held" width="1432" height="631" loading="lazy"
+         alt="Evaluation conditions: A positions, B lighting, C scene"></div>
+    <figcaption><b>A</b> positions · <b>B</b> lighting · <b>C</b> scene. The leaderboard average also includes <b>D</b>, hard. The leaderboard uses its own set, which is not released.</figcaption>
+  </figure>
+
+  <h3 class="tut-sub" id="eval-results">What an evaluation gives you</h3>
+  <p class="tut-method__note tut-for-agent">Below: a trained policy on all 24 tasks. An agent report covers its one task.</p>
+  <div class="tut-ch__body">
+    <figure class="tut-ch__media">
+      <div class="tut-report">
+        <p class="tut-report__file">report.md <span>grimo24_v1 · 50 layouts per task and condition</span></p>
+        <p class="tut-report__h">Conditions</p>
+        <table class="tut-report__table">
+          <thead><tr><th>Condition</th><th>Episodes</th><th>Success rate %</th><th class="is-score">Stage score</th></tr></thead>
+          <tbody>
+            <tr><th><b>A</b> Positions</th><td>1,200</td><td>36.8 <small>± 11.5</small></td><td class="is-score">53.9 <small>± 9.9</small></td></tr>
+            <tr><th><b>B</b> Lighting</th><td>1,200</td><td>24.3 <small>± 11.8</small></td><td class="is-score">38.6 <small>± 13.2</small></td></tr>
+            <tr><th><b>C</b> Scene</th><td>1,200</td><td>10.2 <small>± 6.5</small></td><td class="is-score">22.3 <small>± 7.7</small></td></tr>
+            <tr class="is-mean"><th>Mean of A, B and C <em>the leaderboard average also includes D, hard</em></th><td>3,600</td><td>23.8</td><td class="is-score">38.3</td></tr>
+          </tbody>
+        </table>
+        <p class="tut-report__h">Tasks <span>6 of 24, success rate % (50 episodes each) and stage score</span></p>
+        <table class="tut-report__table tut-report__table--tasks">
+          <thead><tr><th>Task</th><th>A</th><th>B</th><th>C</th><th class="is-score">A</th><th class="is-score">B</th><th class="is-score">C</th></tr></thead>
+          <tbody>
+            <tr><th><b>T05</b> Clear cans into the bin</th><td>64 <small>± 13</small></td><td>48 <small>± 13</small></td><td>38 <small>± 13</small></td><td class="is-score">80</td><td class="is-score">62</td><td class="is-score">51</td></tr>
+            <tr><th><b>T06</b> Put the apple in the fridge</th><td>50 <small>± 13</small></td><td>30 <small>± 12</small></td><td>20 <small>± 11</small></td><td class="is-score">60</td><td class="is-score">40</td><td class="is-score">24</td></tr>
+            <tr><th><b>T10</b> Hand over a plate to the rack</th><td>68 <small>± 13</small></td><td>34 <small>± 13</small></td><td>30 <small>± 12</small></td><td class="is-score">82</td><td class="is-score">57</td><td class="is-score">62</td></tr>
+            <tr><th><b>T15</b> Grind pepper into the pan</th><td>80 <small>± 11</small></td><td>52 <small>± 13</small></td><td>8 <small>± 8</small></td><td class="is-score">87</td><td class="is-score">65</td><td class="is-score">33</td></tr>
+            <tr><th><b>T17</b> Flip food with a spatula</th><td>30 <small>± 12</small></td><td>20 <small>± 11</small></td><td>4 <small>± 6</small></td><td class="is-score">45</td><td class="is-score">32</td><td class="is-score">16</td></tr>
+            <tr><th><b>T21</b> Push the chair under the desk</th><td>92 <small>± 8</small></td><td>62 <small>± 13</small></td><td>16 <small>± 10</small></td><td class="is-score">94</td><td class="is-score">66</td><td class="is-score">16</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption><b>Part of a real report.</b></figcaption>
+    </figure>
+    <div class="tut-ch__side">
+      <dl class="tut-defs">
+        <div><dt>Success rate</dt><dd>Share of episodes that pass the success check. ± is half the 95% interval.</dd></div>
+        <div><dt>Stage score</dt><dd>Partial credit, 0–100: a success is 100, a failure earns up to 50 for the stages it reached. Stages: see the <a href="index.html#library">task library</a>.</dd></div>
+        <div><dt>Files</dt><dd><code>report.md</code>, <code>summary.json</code>, <code>episodes.json</code> and the videos.</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <figure class="tut-wide">
+      <div class="tut-rollouts tut-rollouts--6">
+        <div class="tut-rollout">
+          <div class="tut-frame tut-frame--dark"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/touchwam_T05.jpg" src="assets/tutorial/touchwam_T05.mp4"></video></div>
+          <p><b>T05</b> Clear cans into the bin</p>
+        </div>
+        <div class="tut-rollout">
+          <div class="tut-frame tut-frame--dark"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/touchwam_T06.jpg" src="assets/tutorial/touchwam_T06.mp4"></video></div>
+          <p><b>T06</b> Put the apple in the fridge</p>
+        </div>
+        <div class="tut-rollout">
+          <div class="tut-frame tut-frame--dark"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/touchwam_T10.jpg" src="assets/tutorial/touchwam_T10.mp4"></video></div>
+          <p><b>T10</b> Hand over a plate to the rack</p>
+        </div>
+        <div class="tut-rollout">
+          <div class="tut-frame tut-frame--dark"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/touchwam_T15.jpg" src="assets/tutorial/touchwam_T15.mp4"></video></div>
+          <p><b>T15</b> Grind pepper into the pan</p>
+        </div>
+        <div class="tut-rollout">
+          <div class="tut-frame tut-frame--dark"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/touchwam_T17.jpg" src="assets/tutorial/touchwam_T17.mp4"></video></div>
+          <p><b>T17</b> Flip food with a spatula</p>
+        </div>
+        <div class="tut-rollout">
+          <div class="tut-frame tut-frame--dark"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/touchwam_T21.jpg" src="assets/tutorial/touchwam_T21.mp4"></video></div>
+          <p><b>T21</b> Push the chair under the desk</p>
+        </div>
+      </div>
+      <figcaption><b>A video of every episode.</b> 2× speed.</figcaption>
+  </figure>
+
+  <div class="tut-for-agent">
+  <details class="tut-run">
+    <summary>Run it yourself (the frozen T21 program)</summary>
+    <pre><code><span class="c"># on the GPU host: ARTIFACT and DIGEST come from the exploration, PROJECT is the agent environment</span>
+.venv/bin/python -m sharpa_bench.launch evaluate-agent \
+  --artifact $ARTIFACT --sha256 $DIGEST --env-dir $PROJECT \
+  --hdr-dir ~/sharpa_bench/assets_open/hdr --floor-dir ~/sharpa_bench/assets_open/floors --out outputs/rax-t21-eval
+
+<span class="c"># add --enable-curobo when artifact.json has "curobo": true</span>
+<span class="c"># stopped by the machine: the same command with --resume reuses finished batches</span></code></pre>
+  </details>
+  <p class="tut-check"><b>Check</b> <code>evaluation/report/</code> holds 150 episodes, 50 per condition.</p>
+  </div>
+
+  <div class="tut-for-il">
+  <details class="tut-run">
+    <summary>Run it yourself: dry run on T10</summary>
+    <pre><code><span class="c"># the start pose shared by the recordings, from the split made in chapter 05</span>
+.venv/bin/python -m sharpa_d01.evaluation.ready_pose --manifest manifests/grimo.json --out outputs/robot_config_ready.json
+
+<span class="c"># serve a recorded T10 episode with the replay policy, in the background</span>
+DATA=~/grimo_data
+EPISODE=$(ls "$DATA"/T10_*/*/recording.hdf5 | head -n 1)
+.venv/bin/python -m sharpa_policy_zoo.replay.model --episode "$EPISODE" --port 8001 &amp;
+REPLAY=$!
+
+<span class="c"># evaluate it on T10, then stop it</span>
+.venv/bin/python -m projects.grimo.evaluation.grimo_eval --track core --tasks T10 --num_episodes 2 --port 8001 \
+  --robot_config outputs/robot_config_ready.json --video_dir outputs/t10/videos --out outputs/t10/exp.yaml
+.venv/bin/python -m sharpa_d01.experiment_runner \
+  --experiment_config outputs/t10/exp.yaml --output_dir outputs/t10/results
+kill $REPLAY</code></pre>
+  </details>
+  <details class="tut-run">
+    <summary>Then the benchmark, with your policy on port 8000</summary>
+    <pre><code><span class="c"># the HDR and floor files of condition C (0.1 GB)</span>
+uvx hf download Sharpa-Robotics/GrimoArena-assets --repo-type dataset \
+  --include <span class="s">"evaluation/*"</span> --local-dir ~/sharpa_bench
+ln -s evaluation ~/sharpa_bench/assets_open
+ASSETS=~/sharpa_bench/assets_open
+
+<span class="c"># grimo24_v1 under A, B and C. Add --layouts 5 for a quick pass</span>
+.venv/bin/python -m projects.grimo.evaluation.grimo_eval --track core --port 8000 \
+  --setting grimo24_v1 --conditions A,B,C --hdr_dir "$ASSETS/hdr" --floor_dir "$ASSETS/floors" \
+  --robot_config outputs/robot_config_ready.json --num_envs 5 --video_dir outputs/g24/media --out outputs/g24/exp.yaml
+.venv/bin/python -m sharpa_d01.experiment_runner \
+  --experiment_config outputs/g24/exp.yaml --output_dir outputs/g24/results --continue_on_error
+.venv/bin/python -m projects.grimo.evaluation.grimo_report --runs outputs/g24/exp_runs.json \
+  --results outputs/g24/results --out outputs/g24/report --experiment outputs/g24/exp.yaml</code></pre>
+  </details>
+  <p class="tut-check"><b>Check</b> The dry run passes when both T10 episodes finish, even if they fail.</p>
+  </div>
+</section>
+
+<!-- ───────────────────────────── 07 Scene customization ───────────────────────────── -->
+<section class="tut-ch container" id="build">
+  <header class="tut-ch__head">
+    <span class="tut-ch__num">07</span>
+    <div>
+      <h2>Build new scenes and tasks</h2>
+      <p class="tut-ch__goal">Rebuild a room from photos, then add tasks.</p>
+    </div>
+  </header>
+
+  <ol class="tut-chain tut-chain--insert" aria-label="How the build skills connect">
+    <li class="tut-chain__io"><b>Photos</b><span>a few phone photos of the room</span></li>
+    <li class="tut-chain__skill"><i>Step 1</i><code>real2sim-reconstruction</code><span>rebuilds the room for simulation</span></li>
+    <li class="tut-chain__io tut-chain__fork-out"><b>Scene</b><span>room, objects, joints and colliders</span></li>
+    <li class="tut-chain__opt"><i>Optional · augment</i><code>rearrange-scene</code><span>draws more layouts of the scene before you write tasks</span></li>
+    <li class="tut-chain__skill tut-chain__fork-in"><i>Step 2</i><code>author-environment</code><span>writes a task in the scene</span></li>
+    <li class="tut-chain__io"><b>Task</b><span>stages, time limit, randomization</span></li>
+    <li class="tut-chain__skill"><i>Step 3</i><code>preview-d01-tasks</code><span>opens it with D01 to try</span></li>
+    <li class="tut-chain__io"><b>Ready to use</b><span>evaluate (06), generate (08)</span></li>
+  </ol>
+  <h3 class="tut-step"><i>1</i>Real2Sim</h3>
+  <div class="tut-ch__body tut-ch__body--sticky">
+    <figure class="tut-ch__media">
+      <div class="tut-compare tut-frame" id="pantry-compare">
+        <img class="tut-compare__sim" src="assets/tutorial/pantry_sim_wide.jpg" width="1200" height="900" alt="The rebuilt pantry rendered in simulation">
+        <img class="tut-compare__photo" src="assets/tutorial/pantry_photo_wide.jpg" width="1200" height="900" alt="Photo of the real pantry">
+        <span class="tut-compare__tag tut-compare__tag--photo">Input · photo</span>
+        <span class="tut-compare__tag tut-compare__tag--sim">Output · simulation</span>
+        <span class="tut-compare__line" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Drag to compare the photo with the simulation">
+      </div>
+      <figcaption><b>Photo against simulation.</b> Drag to compare.</figcaption>
+    </figure>
+
+    <div class="tut-ch__side">
+      <article class="tut-skill">
+        <header class="tut-skill__head">
+          <p class="tut-skill__kicker">Skill</p>
+          <h3 class="tut-skill__name"><code>real2sim-reconstruction</code></h3>
+          <p class="tut-skill__what">Rebuilds a room from photos, with joints, colliders and physics.</p>
+        </header>
+        <div class="tut-ask tut-skill__prompt">
+          <p class="tut-ask__label">Prompt</p>
+          <blockquote><span class="tut-slash">/real2sim-reconstruction</span> Rebuild the scene in the photos at <span class="tut-ph">&lt;photo folder&gt;</span> and add it to this repo's simulation. Keep the geometry and appearance true to the photos. Work from large to small: the room and furniture first, then the small objects. Everything that opens in the real room, such as drawers, cabinets, the fridge and the microwave, must open in simulation on a working joint. Give every object physics properties and a collider that follows its visible shape: simple, but close to what you see.</blockquote>
+          <div class="tut-compare__pick tut-attach" role="group" aria-label="The four photos attached to the prompt; pick one to compare it with the simulation">
+            <button type="button" data-view="wide" aria-pressed="true"><img src="assets/tutorial/pantry_photo_wide.jpg" alt="Photo 1 of the real pantry: wide" loading="lazy"><span>1</span></button>
+            <button type="button" data-view="drawers" aria-pressed="false"><img src="assets/tutorial/pantry_photo_drawers.jpg" alt="Photo 2 of the real pantry: drawers" loading="lazy"><span>2</span></button>
+            <button type="button" data-view="oven" aria-pressed="false"><img src="assets/tutorial/pantry_photo_oven.jpg" alt="Photo 3 of the real pantry: microwave" loading="lazy"><span>3</span></button>
+            <button type="button" data-view="sink" aria-pressed="false"><img src="assets/tutorial/pantry_photo_sink.jpg" alt="Photo 4 of the real pantry: sink" loading="lazy"><span>4</span></button>
+          </div>
+          <p class="tut-attach__note">4 phone photos · pick one to compare</p>
+        </div>
+        <details class="tut-skill__more">
+          <summary>What it does</summary>
+          <ol class="tut-skill__steps">
+            <li>Sets the scale from one known size, here the 0.90 m countertop</li>
+            <li>Builds the room, then the objects, textured from the photos</li>
+            <li>Adds joints, physics and colliders, then opens it with D01</li>
+          </ol>
+        </details>
+        <p class="tut-skill__out"><b>You get</b> The pantry scene: 42 doors, drawers and lockers that open, and 34 loose objects.</p>
+      </article>
+    </div>
+  </div>
+
+  <h3 class="tut-step"><i>2</i>Create a new task</h3>
+  <div class="tut-ch__body tut-ch__body--flip">
+    <figure class="tut-ch__media">
+      <div class="tut-frame"><img src="assets/tutorial/t01_web_panel.jpg" width="1280" height="832" loading="lazy"
+           alt="Task page for T01 with its stages, success check and randomization"></div>
+      <figcaption><b>T01 on the task page</b></figcaption>
+    </figure>
+    <div class="tut-ch__side">
+      <article class="tut-skill">
+        <header class="tut-skill__head">
+          <p class="tut-skill__kicker">Skill</p>
+          <h3 class="tut-skill__name"><code>author-environment</code></h3>
+          <p class="tut-skill__what">Writes a task: success stages, time limit and randomization.</p>
+        </header>
+        <div class="tut-ask tut-skill__prompt">
+          <p class="tut-ask__label">Prompt</p>
+          <blockquote><span class="tut-slash">/author-environment</span> Create task T01 in the pantry: press the hand-soap pump twice, letting it return after each press.</blockquote>
+        </div>
+        <details class="tut-skill__more">
+          <summary>What it does</summary>
+          <ol class="tut-skill__steps">
+            <li>Picks what to measure, here the pump's slide joint</li>
+            <li>Writes the stages with thresholds and hold times, the time limit and the random offset</li>
+            <li>Opens the new task in the task preview</li>
+          </ol>
+        </details>
+        <p class="tut-skill__out"><b>You get</b> <code>T01_pump_twice.json</code>: four stages, a 30 s limit, ±2 cm randomization.</p>
+      </article>
+    </div>
+  </div>
+
+  <h3 class="tut-step"><i>3</i>Preview the new task</h3>
+  <div class="tut-ch__body">
+    <figure class="tut-ch__media">
+      <div class="tut-frame"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/pantry_colliders.jpg" src="assets/tutorial/pantry_colliders.mp4"></video></div>
+      <figcaption><b>Colliders:</b> moving parts orange, fixed blue, D01 green.</figcaption>
+    </figure>
+    <div class="tut-ch__side">
+      <article class="tut-skill">
+        <header class="tut-skill__head">
+          <p class="tut-skill__kicker">Skill</p>
+          <h3 class="tut-skill__name"><code>preview-d01-tasks</code></h3>
+          <p class="tut-skill__what">The skill from chapter 03.</p>
+        </header>
+        <div class="tut-ask tut-skill__prompt">
+          <p class="tut-ask__label">Prompt</p>
+          <blockquote><span class="tut-slash">/preview-d01-tasks</span> Open T01 for manual testing.</blockquote>
+        </div>
+        <details class="tut-skill__more">
+          <summary>What it does</summary>
+          <ol class="tut-skill__steps">
+            <li>Opens the simulator window with D01 at the counter</li>
+            <li>Serves the task page with T01's four stages</li>
+            <li>Ticks off each stage as you press the pump with Ctrl + right-drag</li>
+          </ol>
+        </details>
+        <p class="tut-skill__out"><b>You get</b> A task ready to evaluate on.</p>
+      </article>
+    </div>
+  </div>
+
+  <details class="tut-run">
+    <summary>Run it yourself</summary>
+    <pre><code><span class="c"># open a scene or task built by the skills</span>
+.venv/bin/python -m sharpa_d01.preview.task_preview --scene_config projects/&lt;name&gt;/scenes/&lt;task&gt;.json
+<span class="c"># open http://127.0.0.1:8790; C shows colliders, Ctrl + right-drag pulls an object</span></code></pre>
+  </details>
+
+  <h3 class="tut-step tut-step--opt" id="rearrange"><i aria-hidden="true">+</i>Augment the scene with new layouts</h3>
+  <p class="tut-step__lead">The same tasks in rearranged rooms.</p>
+  <div class="tut-ch__body tut-ch__body--flip">
+    <figure class="tut-ch__media">
+      <div class="tut-rooms tut-frame" id="room-layouts">
+        <img src="assets/tutorial/rearrange_room_recorded.webp" width="1251" height="675" alt="The whole Grimo room seen from above in simulation: the recorded layout" loading="lazy">
+        <p class="tut-rooms__tag">Recorded room</p>
+      </div>
+      <div class="tut-rooms__pick" role="group" aria-label="Pick a layout">
+        <button type="button" data-layout="recorded" aria-pressed="true"><img src="assets/tutorial/rearrange_room_recorded.webp" alt="" loading="lazy"><span>Recorded room</span></button>
+        <button type="button" data-layout="seed0" aria-pressed="false"><img src="assets/tutorial/rearrange_room_seed0.webp" alt="" loading="lazy"><span>Seed 0</span></button>
+        <button type="button" data-layout="seed1" aria-pressed="false"><img src="assets/tutorial/rearrange_room_seed1.webp" alt="" loading="lazy"><span>Seed 1</span></button>
+        <button type="button" data-layout="seed2" aria-pressed="false"><img src="assets/tutorial/rearrange_room_seed2.webp" alt="" loading="lazy"><span>Seed 2</span></button>
+      </div>
+      <figcaption><b>The Grimo room from above.</b> Pick a layout.</figcaption>
+    </figure>
+
+    <div class="tut-ch__side">
+      <article class="tut-skill">
+        <header class="tut-skill__head">
+          <p class="tut-skill__kicker">Skill</p>
+          <h3 class="tut-skill__name"><code>rearrange-scene</code></h3>
+          <p class="tut-skill__what">Draws new layouts of a scene.</p>
+        </header>
+        <div class="tut-ask tut-skill__prompt">
+          <p class="tut-ask__label">Prompt</p>
+          <blockquote><span class="tut-slash">/rearrange-scene</span> Generate three new layouts of the Grimo room and verify that every task starts cleanly.</blockquote>
+        </div>
+        <details class="tut-skill__more">
+          <summary>What it does</summary>
+          <ol class="tut-skill__steps">
+            <li>Reads what may move and where from the scene's layout file, and writes one for a new scene</li>
+            <li>Moves furniture in groups to other walls and objects onto other free surfaces</li>
+            <li>Writes each layout's task scenes and checks in simulation that every task starts cleanly</li>
+          </ol>
+        </details>
+        <p class="tut-skill__out"><b>You get</b> A folder per layout with its task scenes and a check report.</p>
+      </article>
+    </div>
+  </div>
+
+  <details class="tut-run">
+    <summary>Run it yourself</summary>
+    <pre><code><span class="c"># draw three layouts (seeds 0, 1, 2) of the Grimo room into layouts/grimo/layout_0000 … layout_0002</span>
+.venv/bin/python -m sharpa_d01.scene_layout --spec projects/grimo/scenes/scene_layout.yaml --out layouts/grimo --seed 0 --count 3
+<span class="c"># build each task of a layout in simulation and hold it still</span>
+.venv/bin/python -m sharpa_d01.scene_layout.check --layout layouts/grimo/layout_0000 --gpus 0
+<span class="c"># then open any of its tasks</span>
+.venv/bin/python -m sharpa_d01.preview.task_preview --scene_config layouts/grimo/layout_0000/scenes/T03_*.json</code></pre>
+  </details>
+
+</section>
+
+<!-- ───────────────────────────── 08 Agentic data generation ───────────────────────────── -->
+<section class="tut-ch container" id="trajectories">
+  <header class="tut-ch__head">
+    <span class="tut-ch__num">08</span>
+    <div>
+      <h2>Agentic data generation</h2>
+      <p class="tut-ch__goal">The agent generates manipulation runs in any scene.</p>
+    </div>
+  </header>
+
+  <div class="tut-ch__body tut-ch__body--flip">
+    <figure class="tut-ch__media">
+      <div class="tut-trajs">
+        <div class="tut-traj">
+          <div class="tut-frame tut-frame--dark"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/traj_mug5.jpg" src="assets/tutorial/traj_mug5.mp4"></video></div>
+          <p><b>01</b> Hook the mug by its handle</p>
+        </div>
+        <div class="tut-traj">
+          <div class="tut-frame tut-frame--dark"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/traj_side3.jpg" src="assets/tutorial/traj_side3.mp4"></video></div>
+          <p><b>02</b> Grip a mug from the side</p>
+        </div>
+        <div class="tut-traj">
+          <div class="tut-frame tut-frame--dark"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/traj_tap1.jpg" src="assets/tutorial/traj_tap1.mp4"></video></div>
+          <p><b>03</b> Push the tap open with one finger</p>
+        </div>
+        <div class="tut-traj">
+          <div class="tut-frame tut-frame--dark"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/traj_lid2.jpg" src="assets/tutorial/traj_lid2.mp4"></video></div>
+          <p><b>04</b> Lift the jar lid by its knob</p>
+        </div>
+        <div class="tut-traj">
+          <div class="tut-frame tut-frame--dark"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/traj_brush5.jpg" src="assets/tutorial/traj_brush5.mp4"></video></div>
+          <p><b>05</b> Scrub the counter with a brush</p>
+        </div>
+        <div class="tut-traj">
+          <div class="tut-frame tut-frame--dark"><video data-auto muted loop playsinline preload="none" poster="assets/tutorial/traj_wash8.jpg" src="assets/tutorial/traj_wash8.mp4"></video></div>
+          <p><b>06</b> Brush inside a cup, two hands</p>
+        </div>
+      </div>
+      <figcaption><b>6 of 31 generated runs</b></figcaption>
+    </figure>
+
+    <div class="tut-ch__side">
+      <article class="tut-skill">
+        <header class="tut-skill__head">
+          <p class="tut-skill__kicker">Skill</p>
+          <h3 class="tut-skill__name"><code>agentic-trajectory-gen</code></h3>
+          <p class="tut-skill__what">Plans and runs manipulation through the D01 Agent. No task needed.</p>
+        </header>
+        <div class="tut-ask tut-skill__prompt">
+          <p class="tut-ask__label">Prompt</p>
+          <blockquote><span class="tut-slash">/agentic-trajectory-gen</span> In the pantry, pick up the green mug by its handle and place it upright. Vary the grasp and keep the successful runs.</blockquote>
+        </div>
+        <details class="tut-skill__more">
+          <summary>What it does</summary>
+          <ol class="tut-skill__steps">
+            <li>Reads the object poses and hand geometry after each reset, then plans with inverse kinematics</li>
+            <li>Drives all 66 joints at 30 Hz through the D01 Agent, never moving objects directly</li>
+            <li>Measures each run, such as lift, valve angle or contact, and keeps the ones that work</li>
+          </ol>
+        </details>
+        <p class="tut-skill__out"><b>You get</b> One NPZ per kept run; it replays exactly.</p>
+      </article>
+    </div>
+  </div>
+
+  <details class="tut-run">
+    <summary>Run it yourself</summary>
+    <pre><code><span class="c"># press a spring-loaded pump twice, with contact checks</span>
+.venv/bin/python -m sharpa_d01.examples.generate_trajectories --scene &lt;scene.json&gt; \
+  --press hand_soap Open_Plunger --repeats 2 --output runs/pump
+
+<span class="c"># your own waypoints: joint positions or hand poses per segment</span>
+.venv/bin/python -m sharpa_d01.examples.generate_trajectories --scene &lt;scene.json&gt; \
+  --plan my_plan.json --count 5 --output runs/plan
+
+<span class="c"># replay a saved run in a new simulation</span>
+.venv/bin/python -m sharpa_d01.examples.generate_trajectories --scene &lt;scene.json&gt; \
+  --replay runs/pump/&lt;run&gt;.npz --output runs/pump_replay</code></pre>
+  </details>
+</section>
+
+<!-- ───────────────────────────── Skills ───────────────────────────── -->
+<section class="tut-ch tut-skills container" id="skills">
+  <header class="tut-ch__head">
+    <span class="tut-ch__num tut-ch__num--mark" aria-hidden="true">◆</span>
+    <div>
+      <h2>All skills</h2>
+    </div>
+  </header>
+  <div class="tut-cats">
+    <section class="tut-cat">
+      <header class="tut-cat__head"><h3>Get started</h3><p>Install the simulator and check that it runs.</p></header>
+      <ul class="tut-cat__list">
+        <li><code>setup-arena</code><span>Installs GrimoArena with uv or Docker and checks that the simulator runs</span><em><a href="#setup" aria-label="Chapter 01">01</a></em></li>
+      </ul>
+    </section>
+    <section class="tut-cat">
+      <header class="tut-cat__head"><h3>Scenes and tasks</h3><p>Build rooms, objects and tasks, and test them.</p></header>
+      <ul class="tut-cat__list">
+        <li><code>preview-d01-tasks</code><span>Opens any scene or task with D01 and a live task page, for interactive testing</span><em><a href="#preview" aria-label="Chapter 03">03</a><a href="#build" aria-label="Chapter 07">07</a></em></li>
+        <li><code>real2sim-reconstruction</code><span>Rebuilds a room or object from photos, with joints, colliders and physics</span><em><a href="#build" aria-label="Chapter 07">07</a></em></li>
+        <li><code>author-environment</code><span>Writes or changes scenes and tasks: success stages, time limit and randomization</span><em><a href="#build" aria-label="Chapter 07">07</a></em></li>
+        <li><code>rearrange-scene</code><span>Draws new layouts of any scene: furniture moved in groups, objects onto free surfaces</span><em><a href="#build" aria-label="Chapter 07">07</a></em></li>
+      </ul>
+    </section>
+    <section class="tut-cat">
+      <header class="tut-cat__head"><h3>Data</h3><p>Inspect and generate episodes.</p></header>
+      <ul class="tut-cat__list">
+        <li><code>visualize-d01-recording</code><span>Opens one episode in rerun, a recording or an export: 3D, joints, tactile signals and cameras</span><em><a href="#replay" aria-label="Chapter 04">04</a></em></li>
+        <li><code>agentic-trajectory-gen</code><span>Plans and runs manipulation through the D01 Agent and keeps the runs that work</span><em><a href="#trajectories" aria-label="Chapter 08">08</a></em></li>
+      </ul>
+    </section>
+    <section class="tut-cat">
+      <header class="tut-cat__head"><h3>Policies</h3><p>Explore with an agent or train a model, check and score it, or drive D01 from your own code.</p></header>
+      <ul class="tut-cat__list">
+        <li><code>explore-d01-agent-policy</code><span>Lets RAX or ASPIRE explore one task within a budget and freezes the program it picks</span><em><a href="#train" aria-label="Chapter 05">05</a></em></li>
+        <li><code>evaluate-d01-agent-policy</code><span>Scores a frozen RAX or ASPIRE program on Grimo24 A, B and C, like any policy</span><em><a href="#evaluate" aria-label="Chapter 06">06</a></em></li>
+        <li><code>evaluate-d01-rua</code><span>Runs GPT-6.3 Astra live on the Grimo tasks and scores it</span><em><a href="#evaluate" aria-label="Chapter 06">06</a></em></li>
+        <li><code>train-d01-policy</code><span>Trains a zoo model on recorded episodes and starts its policy server</span><em><a href="#train" aria-label="Chapter 05">05</a></em></li>
+        <li><code>visualize-d01-policy-vs-gt</code><span>Plays a policy's chunks against the recording in rerun</span><em><a href="#train" aria-label="Chapter 05">05</a></em></li>
+        <li><code>evaluate-d01-policy</code><span>Scores a policy in closed loop on the Grimo tasks, the way the leaderboard does</span><em><a href="#evaluate" aria-label="Chapter 06">06</a></em></li>
+        <li><code>use-d01-client</code><span>Reads D01's observations and sends joint actions from your own code, through the d01 CLI or MCP (needs the North SDK)</span><em></em></li>
+      </ul>
+    </section>
+    <section class="tut-cat">
+      <header class="tut-cat__head"><h3>Checks and reports</h3><p>Compare the simulation with the real rooms and check the randomization.</p></header>
+      <ul class="tut-cat__list">
+        <li><code>report-scene-layout-acceptance</code><span>Compares a rebuilt scene with the real photos and reports each difference</span><em><a href="#build" aria-label="Chapter 07">07</a></em></li>
+        <li><code>report-randomization-acceptance</code><span>Resets a task many times and checks every draw against its random ranges</span><em><a href="#build" aria-label="Chapter 07">07</a></em></li>
+      </ul>
+    </section>
+    <section class="tut-cat tut-cat--dev">
+      <header class="tut-cat__head"><h3>For contributors</h3><p>Working on GrimoArena itself.</p></header>
+      <ul class="tut-cat__list">
+        <li><code>commit-and-pr</code><span>Commits and opens pull requests by the repository's rules</span><em></em></li>
+        <li><code>draft-pr-review</code><span>Turns review findings into a pending pull request review</span><em></em></li>
+      </ul>
+    </section>
+  </div>
+
+
+  <nav class="tut-next" aria-label="Next">
+    <a href="leaderboard.html"><span>See the results</span>Leaderboard</a>
+    <a href="index.html#tasks"><span>Browse the 24 tasks</span>Task library</a>
+    <a href="https://isaac-sim.github.io/IsaacLab-Arena/main/index.html" target="_blank" rel="noopener"><span>The framework underneath</span>Isaac Lab-Arena docs</a>
+  </nav>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a class="footer__logo" href="https://www.sharpa.com/" target="_blank" rel="noopener">
+      <img src="assets/img/sharpa.svg" alt="Sharpa" width="122" height="24"></a>
+    <p class="footer__note">© 2026 Sharpa Robotics</p>
+    <a class="footer__top" href="#top">Back to top <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+</footer>
+
+</body>
+</html>

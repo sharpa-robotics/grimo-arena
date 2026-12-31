@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 90" fill="none" stroke="#89919b" stroke-width="1">
+  <defs>
+    <path id="map" d="M-33 15C-39-2-23-25-9-34S17-41 27-24 37 6 25 25 1 38-13 34-28 29-33 15Z"/>
+  </defs>
+  <g transform="translate(55 45) rotate(23)">
+    <use href="#map" opacity=".45"/><use href="#map" transform="scale(.88)" opacity=".55"/>
+    <use href="#map" transform="scale(.76) rotate(4)" stroke-width="1.4" opacity=".65"/>
+    <use href="#map" transform="scale(.64) rotate(11)" stroke-width="1.6" opacity=".7"/>
+    <use href="#map" transform="scale(.52) rotate(19)" stroke-width="2" opacity=".8"/>
+    <use href="#map" transform="scale(.4) rotate(28)" stroke-width="2.5"/>
+    <use href="#map" transform="scale(.28) rotate(38)" stroke="#f44d27" stroke-width="3.8"/>
+    <circle r="3.7" fill="#f44d27" stroke="none"/>
+  </g>
+  <path d="M55 1v18m0 52v18M9 45h20m52 0h20" stroke-width=".8"/>
+</svg>

@@ -1,0 +1,15 @@
+/* Room view that turns (assets/js/room.js). Until it is ready the photograph shows as before. */
+.room-scene :is(canvas, .room-cover) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.room-scene.is-orbit img:not(.room-cover) { visibility: hidden; }
+.room-scene.is-orbit { background: #e7e7e7; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.room-scene.is-turning, .room-scene.is-turning button { cursor: grabbing; }
+.room-scene.is-orbit button { left: var(--x); z-index: 1; transition: opacity .2s, visibility .2s; }
+.room-scene.is-orbit button.is-behind { opacity: 0; visibility: hidden; }
+.room-scene.is-orbit button:is(:hover, :focus-visible) { z-index: 2; }
+.room-scene.is-turning button span { opacity: 0 !important; }
+.room-scene.is-orbit button::before { width: .75rem; height: .75rem; box-shadow: 0 0 0 .28rem #f44d2745, 0 1px 5px #1114; }
+.room-turn { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 3vw, 3rem); margin-top: .8rem; min-height: 2.75rem; }
+.room-turn label { display: flex; align-items: center; gap: clamp(.5rem, 1.25vw, 1.4rem); min-width: 0; }
+.room-turn span { font-size: .93rem; font-weight: 400; color: var(--ink); }
+.room-turn .study__value { min-width: 2.6em; }
+@media (max-width: 600px) { .room-turn { margin-top: .55rem; } .room-scene.is-orbit button::before { width: .62rem; height: .62rem; box-shadow: 0 0 0 .18rem #f44d2755; } }
