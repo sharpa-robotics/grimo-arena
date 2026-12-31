@@ -41,7 +41,7 @@
     const s = { ...state, ...next };
     const q = s.policy ? { policy: s.policy, task: s.task }
       : { task: s.task, cond: s.cond, ...(s.layout == null ? {} : { layout: s.layout + 1 }) };
-    return '?' + new URLSearchParams({ ...q, ...site.versionQuery() }).toString();
+    return '?' + new URLSearchParams({ ...q, ...site.versionQuery(), ...site.langQuery() }).toString();
   }
   function go(next, push = true) {
     const url = href(next);

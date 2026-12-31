@@ -345,6 +345,8 @@
         <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 7V2h5m4 0h5v5M2 11v5h5m4 0h5v-5"/></svg>
       </button>`;
     frame.after(controls);
+    const download = $('.transport__download', frame.parentElement);     // only the public edition has one
+    if (download) controls.insertBefore(download, $('.transport__expand', controls));
     const toggle = $('button', controls);
     const range = $('input', controls);
     const clock = $('.transport__clock', controls);
@@ -742,6 +744,8 @@
   };
   let version = versionInURL();
   const dataFile = name => `assets/data/${name}${version ? '.' + version : ''}.json`;
+  // The Chinese pages (lang.js) keep their language in the address.
+  const langQuery = () => document.documentElement.classList.contains('zh') ? {lang: 'zh'} : {};
   const versionQuery = () => version ? {version} : {};
   function showVersion(next) {
     const changed = next !== version;
@@ -887,7 +891,7 @@
   // Videos of each entry and task: rollouts.html, built by tools/build_rollouts.py.
   // Links in the table by task keep the switch's version.
   const rolloutsLink = (policy, task, byTask = false) => 'rollouts.html?' + new URLSearchParams(
-    {...(policy ? {policy, ...(task ? {task} : {})} : {task}), ...(byTask ? versionQuery() : {})}).toString();
+    {...(policy ? {policy, ...(task ? {task} : {})} : {task}), ...(byTask ? versionQuery() : {}), ...langQuery()}).toString();
   // A visible cue that a row opens its videos; the name link already serves keyboards and screen readers.
   const playLink = (href) => `<a class="lb-play" href="${href}" tabindex="-1" aria-hidden="true">` +
     '<svg viewBox="0 0 10 10"><path d="M2 1v8l7-4z"/></svg><span>Videos</span></a>';
@@ -1211,6 +1215,7 @@
     const scenes = $$('.scene', cover);
     const room = $('#cover-room', cover);
     const toggle = $('.scenes__toggle', cover);
+    const download = $('.scenes__download', cover);     // only the public edition has one
     const intro = $('#intro');
     let index = 0;
     let inView = false;
@@ -1218,6 +1223,7 @@
     function updateRoom() {
       const active = scenes[index].contains(room);
       toggle.hidden = !active;
+      if (download) download.hidden = !active;
       if (!active || !inView || userPaused || document.hidden || intro.open) {
         room.pause();
       } else {
@@ -1449,7 +1455,7 @@
     TASKS, CATEGORIES, CONDITIONS, HARD_CONDITIONS, VIDEO, openLightbox, fmt, taskLeader, methodMark, policyName, compareScores,
     methodLogo: name => marks.has(name) ? methodMark(name) : '',
     limitText, loadReasoning, reasoning: () => reasoning,
-    dataFile, versionQuery, showVersion, versionInURL, version: () => version,
+    dataFile, versionQuery, langQuery, showVersion, versionInURL, version: () => version,
     standings: () => ({policies, ranks: rankByAverage(policies), version: shownVersion})
   };
   if (grid) { buildFilters(); buildTasks(); }

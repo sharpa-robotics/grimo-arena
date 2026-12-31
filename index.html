@@ -14,11 +14,11 @@
   <link rel="preload" as="font" type="font/woff" href="assets/fonts/et-book-roman.woff" crossorigin>
   <link rel="preload" as="font" type="font/woff" href="assets/fonts/et-book-bold.woff" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=20261231bold">
-  <link rel="stylesheet" href="assets/css/smooth.css?v=20261230tools">
+  <link rel="stylesheet" href="assets/css/smooth.css?v=20261231build2">
   <link rel="stylesheet" href="assets/css/scan.css?v=20261223links">
   <link rel="stylesheet" href="assets/css/room.css?v=20261216type">
   <link rel="stylesheet" href="assets/css/grimoire.css?v=20261220noleader">
-  <link rel="stylesheet" href="assets/css/tactile.css?v=20261231tactile">
+  <link rel="stylesheet" href="assets/css/tactile.css?v=20261231save5">
   <script>(function (d) {
     d.classList.replace('no-js', 'js');
     // Decide before first paint so returning from the leaderboard never flashes the poster.
@@ -33,9 +33,10 @@
     }
     if (/[?&]draft\b/.test(location.search)) d.classList.add('show-todo');
   })(document.documentElement);</script>
-  <script src="assets/js/main.js?v=20261231tactile" defer></script>
+  <link rel="stylesheet" href="assets/css/lang.css?v=20261231build"><script src="assets/js/lang.js?v=20261231build"></script>
+  <script src="assets/js/main.js?v=20261231save3" defer></script>
   <script src="assets/js/tactile-film.js?v=20261220two" defer></script>
-  <script src="assets/js/studies.js?v=20261230assets" defer></script>
+  <script src="assets/js/studies.js?v=20261231zh" defer></script>
   <script src="assets/data/task_instructions.js?v=20261214e" defer></script>
   <script src="assets/js/grimoire.js?v=20261228home" defer></script>
   <script src="assets/js/smooth.js?v=20261220loop" defer></script>
@@ -56,6 +57,7 @@
       <li><a href="#robot">Robot</a></li>
       <li><a href="#environment">Scene</a></li>
       <li><a href="#tactile">Tactile</a></li>
+      <li><a href="#build">Extend</a></li>
       <li><a href="tutorial.html">Tutorial</a></li>
       <li><a href="leaderboard.html" data-section="#leaderboard">Leaderboard</a></li>
     </ul>
@@ -63,6 +65,7 @@
       <li><a href="#" data-soon title="Report, coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg><span>Report</span></a></li>
       <li><a href="https://github.com/sharpa-robotics/GrimoArena" target="_blank" rel="noopener" title="Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg><span>Code</span></a></li>
       <li><a href="https://huggingface.co/datasets/Sharpa-Robotics/GrimoArena" target="_blank" rel="noopener" title="Dataset on Hugging Face"><svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="3.8" rx="5.5" ry="2.2"/><path d="M2.5 3.8v8.4c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2V3.8M2.5 8c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2"/></svg><span>Data</span></a></li>
+      <li class="topnav__lang"><button type="button" data-lang-switch lang="zh-CN" aria-label="切换到中文">中文</button></li>
     </ul>
   </div>
 </nav>
@@ -101,6 +104,7 @@
         <button class="scenes__toggle" type="button" aria-label="Play room video" aria-controls="cover-room">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12L14 8z"/></svg>
         </button>
+        <a class="scenes__download" href="assets/video/hero/quicksilver.mp4?v=20261228sofa" download="GrimoArena_opening.mp4" aria-label="Download this clip (3 MB)" title="Download this clip (3 MB)"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v9M5.2 8 9 11.800 12.800 8M3 15.500h12"/></svg></a>
         <span class="scenes__caption" aria-live="polite" aria-atomic="true"><span class="sr-only">Simulated home</span><span class="scenes__index">01</span></span>
         <span class="scenes__line"></span><span class="scenes__total">02</span>
         <button class="circle" type="button" aria-label="Previous scene" data-scene-step="-1">
@@ -156,6 +160,7 @@
                  poster="assets/poster/hero/promo.jpg?v=20261228v15" data-src="assets/video/hero/promo.mp4?v=20261230v27b"
                  aria-label="GrimoArena film: tasks, robot, tactile sensing, interface, evaluation and results"></video>
         </div>
+        <a class="transport__download" href="assets/video/hero/promo.mp4?v=20261230v27b" download="GrimoArena.mp4" aria-label="Download the film (40 MB)" title="Download the film (40 MB)"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v9M5.2 8 9 11.800 12.800 8M3 15.500h12"/></svg></a>
       </figure>
     </div>
 
@@ -205,6 +210,7 @@
                    poster="assets/poster/hero/montage.jpg?v=20261216t01" data-src="assets/video/hero/montage.mp4?v=20261216t01"
                    aria-label="All 24 benchmark tasks, back to back"></video>
           </div>
+          <a class="transport__download" href="assets/video/hero/montage.mp4?v=20261216t01" download="GrimoArena_24_tasks.mp4" aria-label="Download this clip (46 MB)" title="Download this clip (46 MB)"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v9M5.2 8 9 11.800 12.800 8M3 15.500h12"/></svg></a>
         </figure>
       </div>
     </div>
@@ -233,6 +239,7 @@
           <video data-src="assets/video/hero/droid_d01.mp4" poster="assets/poster/hero/droid_d01.jpg"
                  muted loop playsinline preload="none" aria-label="Sharpa Droid D01 turntable"></video>
         </div>
+        <a class="transport__download" href="assets/video/hero/droid_d01.mp4" download="GrimoArena_D01.mp4" aria-label="Download this clip (2 MB)" title="Download this clip (2 MB)"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v9M5.2 8 9 11.800 12.800 8M3 15.500h12"/></svg></a>
       </figure>
       <div class="feature__text">
         <div class="robot-head">
@@ -264,7 +271,7 @@
     </div>
     <div class="explorer reveal" id="room-scan">
       <div class="explorer__copy">
-        <p>The simulated home is modelled on a real home, room for room. Watch the simulation, or switch to a 3D scan of the real room, captured with <a href="https://www.kosmoai.com/" target="_blank" rel="noopener">Hesai Kosmo</a>, and look around.</p>
+        <p>The simulated scene is a Real2Sim reconstruction of a real home. Watch the simulation, or switch to a 3D scan of the real room, captured with <a href="https://www.kosmoai.com/" target="_blank" rel="noopener">Hesai Kosmo</a>, and look around.</p>
         <div class="explorer__tabs" role="group" aria-label="Sim or real scene">
           <button type="button" aria-controls="twin-film" aria-pressed="true">
             <img src="assets/poster/hero/scene_trailer.jpg" alt="" width="144" height="81" loading="lazy">
@@ -306,6 +313,7 @@
           <video data-src="assets/video/hero/scene_trailer.mp4" poster="assets/poster/hero/scene_trailer.jpg"
                  muted loop playsinline preload="none" aria-label="Simulated room assembled from furniture, appliances and everyday objects"></video>
         </div>
+        <a class="transport__download" href="assets/video/hero/scene_trailer.mp4" download="GrimoArena_scene.mp4" aria-label="Download this clip (5 MB)" title="Download this clip (5 MB)"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v9M5.2 8 9 11.800 12.800 8M3 15.500h12"/></svg></a>
       </figure>
       </div>
     </div>
@@ -384,7 +392,7 @@
     <div class="tactile-layout">
       <div class="tactile-copy reveal">
         <h2>Tactile sensing</h2>
-        <p class="lead" id="tactile-guide">Select a fingertip to highlight its force curve. Drag across the plot to inspect a frame.</p>
+        <p class="lead" id="tactile-guide">In simulation, all ten D01 fingertips measure contact force and surface deformation. Select a fingertip or drag across the plot to explore this recording.</p>
       </div>
       <div class="tactile-example reveal" id="tactile-panel">
         <figure class="media" id="tactile-clips">
@@ -393,6 +401,7 @@
               <video id="tactile-video" data-src="assets/video/hero/tactile_t14.mp4?v=20261220two" poster="assets/poster/hero/tactile_t14.jpg?v=20261220two"
                      muted loop playsinline preload="none" aria-label="D01 turns a light bulb with its right hand. Arrows show fingertip forces."></video>
             </div>
+            <a class="transport__download" href="assets/video/hero/tactile_t14.mp4?v=20261220two" download="GrimoArena_tactile.mp4" aria-label="Download this clip (3 MB)" title="Download this clip (3 MB)"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v9M5.2 8 9 11.800 12.800 8M3 15.500h12"/></svg></a>
             <div class="t14-readings" hidden>
               <div class="signal-head">
                 <strong>Fingertip deformation</strong>
@@ -422,6 +431,32 @@
           </figcaption>
         </figure>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="build">
+  <div class="container">
+    <div class="task-intro build-intro">
+      <div class="task-intro__copy reveal">
+        <h2>Build your own</h2>
+        <p class="lead">Take GrimoArena beyond its 24 tasks. Turn photos of a room into a simulated scene, then add tasks of your own.</p>
+        <ol class="spec build-steps">
+          <li><b>Rebuild a scene</b><span>from photos</span></li>
+          <li><b>Write a task</b><span>from a prompt</span></li>
+          <li><b>Try it with D01</b><span>in the preview</span></li>
+        </ol>
+        <a class="btn btn--primary overview-tutorial" href="tutorial.html#build">Build a scene and a task <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+      </div>
+      <figure class="media reveal" id="build-film">
+        <div class="plate">
+          <video muted loop playsinline preload="none"
+                 poster="assets/poster/hero/build.jpg?v=20261231build" data-src="assets/video/hero/build.mp4?v=20261231build"
+                 aria-label="D01 in eleven example scenes, from a workshop to a DJ booth"></video>
+        </div>
+        <a class="transport__download" href="assets/video/hero/build.mp4?v=20261231build" download="GrimoArena_build_your_own.mp4" aria-label="Download this clip (29 MB)" title="Download this clip (29 MB)"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v9M5.2 8 9 11.800 12.800 8M3 15.500h12"/></svg></a>
+        <figcaption>Scripted motions in example scenes.</figcaption>
+      </figure>
     </div>
   </div>
 </section>

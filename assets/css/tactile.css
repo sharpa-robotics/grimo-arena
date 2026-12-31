@@ -43,7 +43,11 @@
   grid-template-areas: "play line clock full"; column-gap: .9rem;
   border-top: 1px solid var(--hair); margin: 0; padding: .25rem 1.25rem; background: white;
 }
-#tactile-clips .transport > :is(button, span) { opacity: 1; }
+#tactile-clips .transport:has(.transport__download) {
+  grid-template-columns: auto 1fr auto auto auto; grid-template-areas: "play line clock save full";
+}
+#tactile-clips .transport__download { margin-right: -.9rem; }
+#tactile-clips .transport > :is(button, span, a) { opacity: 1; }
 #tactile-clips .transport__clock { font-size: .92rem; color: var(--text-soft); font-variant-numeric: tabular-nums; }
 #tactile-clips .transport input { --knob: .55rem; height: 2.2rem; transition: none; }
 .t14-readings {
@@ -117,8 +121,14 @@
   .signal-head strong { font-size: clamp(1rem, 4cqw, 1.28rem); }
   .t14-key i { width: clamp(2.5rem, 12cqw, 5rem); }
   #tactile-clips .transport { column-gap: .6rem; padding-block: 0; }
+  #tactile-clips .transport__download { margin-right: -.6rem; }
 }
+/* On phones the seek line gets a row of its own, as under the other videos. */
 @container (max-width: 25rem) {
+  #tactile-clips .transport:has(.transport__download) {
+    grid-template-columns: auto 1fr auto auto; grid-template-areas: "line line line line" "play clock save full";
+  }
+  #tactile-clips .transport:has(.transport__download) input { height: 1.2rem; }
   .t14-readings { padding: .85rem .7rem 1rem; }
   .t14-fingers { gap: .4rem; }
   .t14-fingers button { font-size: clamp(.72rem, 3.8cqw, .86rem); }

@@ -271,11 +271,11 @@
     let count = 0;
     for (const button of grid.children) {
       const item = items.get(button.dataset.entry);
-      const text = [item.label, item.kind, item.group].join(' ').toLowerCase();
+      const text = [item.label, item.kind, item.group, button.textContent].join(' ').toLowerCase();
       button.hidden = (group !== 'All' && group !== item.group) || !text.includes(query);
       if (!button.hidden) count++;
     }
-    for (const button of filters.children) button.setAttribute('aria-pressed', String(group === button.textContent));
+    for (const button of filters.children) button.setAttribute('aria-pressed', String(group === button.dataset.group));
     $('.catalog__empty').hidden = Boolean(count);
     grid.scrollTop = 0;
   }
@@ -289,7 +289,9 @@
       grid.append(button);
     }
     for (const name of groups) {
-      filters.append(makeButton(name, () => { group = name; filter(); }));
+      const button = makeButton(name, () => { group = name; filter(); });
+      button.dataset.group = name;
+      filters.append(button);
     }
     search.addEventListener('input', filter);
     search.addEventListener('keydown', e => {
